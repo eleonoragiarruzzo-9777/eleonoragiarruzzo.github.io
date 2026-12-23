@@ -81,7 +81,7 @@ L'AI, per me, non è una scorciatoia. È una lente. La uso per fare domande migl
 
 ## Contatti
 
-**Email** — elegrn97@yahoo.com
+**Email** — eleonoragdev@gmail.com
 
 **GitHub** — https://github.com/eleonoragiarruzzo-9777
 

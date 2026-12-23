@@ -43,15 +43,15 @@
   color: var(--text-muted);
 }
 
-.tag-live   { color: var(--slate);  border-color: rgba(53,80,112,0.3); background: rgba(53,80,112,0.06); }
-.tag-done   { color: var(--rose);   border-color: rgba(181,101,118,0.3); background: rgba(181,101,118,0.06); }
-.tag-wip    { color: #a06840;       border-color: rgba(234,172,139,0.4); background: rgba(234,172,139,0.08); }
-.tag-paused { color: var(--violet); border-color: rgba(109,89,122,0.3); background: rgba(109,89,122,0.06); }
+.tag-live   { color: var(--slate);  border-color: rgba(23,4,82,0.3); background: rgba(23,4,82,0.06); }
+.tag-done   { color: var(--rose);   border-color: rgba(184,147,180,0.3); background: rgba(184,147,180,0.06); }
+.tag-wip    { color: var(--peach);   border-color: rgba(105,41,254,0.32); background: rgba(105,41,254,0.08); }
+.tag-paused { color: var(--violet); border-color: rgba(119,118,164,0.3); background: rgba(119,118,164,0.06); }
 
-[data-theme="dark"] .tag-live   { color: var(--peach);  border-color: rgba(234,172,139,0.25); background: rgba(234,172,139,0.06); }
-[data-theme="dark"] .tag-done   { color: #e8a0ae;       border-color: rgba(181,101,118,0.25); background: rgba(181,101,118,0.08); }
-[data-theme="dark"] .tag-wip    { color: var(--coral);  border-color: rgba(229,107,111,0.25); background: rgba(229,107,111,0.06); }
-[data-theme="dark"] .tag-paused { color: #c4a8d0;       border-color: rgba(109,89,122,0.3); background: rgba(109,89,122,0.08); }
+[data-theme="dark"] .tag-live   { color: var(--rose);  border-color: rgba(184,147,180,0.25); background: rgba(184,147,180,0.06); }
+[data-theme="dark"] .tag-done   { color: var(--rose); border-color: rgba(184,147,180,0.25); background: rgba(184,147,180,0.08); }
+[data-theme="dark"] .tag-wip    { color: var(--coral); border-color: rgba(229,0,149,0.25); background: rgba(229,0,149,0.06); }
+[data-theme="dark"] .tag-paused { color: var(--violet); border-color: rgba(119,118,164,0.3); background: rgba(119,118,164,0.08); }
 
 .project-title {
   font-family: var(--font-display);
@@ -107,7 +107,7 @@
   font-family: var(--font-body);
   background: repeating-linear-gradient(
     45deg, transparent, transparent 12px,
-    rgba(53,80,112,0.02) 12px, rgba(53,80,112,0.02) 24px
+    rgba(23,4,82,0.02) 12px, rgba(23,4,82,0.02) 24px
   );
 }
 .media-placeholder svg { opacity: 0.25; }
@@ -124,7 +124,7 @@
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
 }
-.media-badge--gif { color: var(--coral); border-color: rgba(229,107,111,0.3); }
+.media-badge--gif { color: var(--coral); border-color: rgba(229,0,149,0.3); }
 
 [data-theme="dark"] .media-badge { background: rgba(26,22,37,0.85); }
 
@@ -283,4 +283,40 @@
   .sidebar-block { min-width: 130px; }
   .project-content { padding: 36px 24px; gap: 40px; }
   .project-nav-bottom { padding: 24px; flex-direction: column; gap: 14px; align-items: flex-start; }
+}
+
+/* Blueprint / game interface */
+.project-hero {
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.project-hero::before {
+  content: 'CASE FILE // ACTIVE';
+  position: absolute;
+  top: 18px;
+  right: 48px;
+  color: var(--accent);
+  font: 500 0.58rem var(--font-mono);
+  letter-spacing: 0.12em;
+}
+.project-title,
+.project-section h2,
+.sidebar-label,
+.sidebar-tags span,
+.media-caption { font-family: var(--font-mono); }
+.project-title,
+.project-section h2 { text-transform: uppercase; }
+.tag,
+.media-badge,
+.sidebar-tags span { border-radius: 2px; font-family: var(--font-mono); }
+.media-item,
+.project-sidebar,
+.sidebar-tags span {
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+.project-section h2 {
+  border-bottom: 1px dashed var(--border);
+  padding-bottom: 12px;
 }
