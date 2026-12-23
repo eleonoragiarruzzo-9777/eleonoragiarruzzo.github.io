@@ -1,355 +1,834 @@
+
 <!DOCTYPE html>
 <html lang="it" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Eleonora Giarruzzo — Portfolio</title>
-  <link rel="stylesheet" href="style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <title>Eleonora Giarruzzo — Web Developer & Digital Portfolio</title>
+
+  <meta name="description"
+    content="Portfolio di Eleonora Giarruzzo. Web Development, Digital Design, AI Solutions e IT/ICT. Scopri progetti, competenze e strumenti." />
+
+  <meta name="author" content="Eleonora Giarruzzo" />
+  <meta name="theme-color" content="#f5f4f1" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Eleonora Giarruzzo — Portfolio" />
+  <meta property="og:description"
+    content="Web Development, Digital Design e AI Solutions." />
+
   <link rel="icon" type="image/svg+xml" href="logo_portfolio.svg" />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Inter:wght@400;450;500;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Inter:wght@400;450;500;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
 </head>
+
 <body>
 
-  <!-- NAV -->
-  <nav class="nav">
-    <a href="/" class="nav-logo" aria-label="Home">
+  <a href="#main" class="skip-link">Salta al contenuto</a>
+
+  <!-- NAVIGATION -->
+  <nav class="nav" aria-label="Navigazione principale">
+
+    <a href="index.html" class="nav-logo" aria-label="Eleonora - Homepage">
       <img class="logo-icon" src="logo_portfolio.svg" alt="" />
       Eleonora | Portfolio
     </a>
+
     <div class="nav-right">
+
       <ul class="nav-links">
         <li><a href="#progetti">Progetti</a></li>
         <li><a href="#approccio">Approccio</a></li>
         <li><a href="#strumenti">Strumenti</a></li>
+        <li><a href="#competenze">Competenze</a></li>
         <li><a href="#contatti">Contatti</a></li>
       </ul>
-      <button class="theme-toggle" id="themeToggle" aria-label="Cambia tema">
+
+      <button
+        class="theme-toggle"
+        id="themeToggle"
+        aria-label="Cambia tema"
+        type="button"
+      >
         <!-- Sole -->
-        <svg class="icon-sun" hidden width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
-          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-          <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
-          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        <svg class="icon-sun" hidden width="16" height="16"
+          viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
         </svg>
+
         <!-- Luna -->
-        <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <svg class="icon-moon" width="15" height="15"
+          viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
         </svg>
       </button>
+
     </div>
   </nav>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-orb" aria-hidden="true"></div>
-    <div class="hero-orb-2" aria-hidden="true"></div>
 
-    <p class="hero-eyebrow">Milano // player disponibile // nuovi progetti</p>
+  <main id="main">
 
-    <h1 class="hero-title">
-      <span class="line">Elaboro progetti.</span>
-      <span class="line">Costruisco <em>soluzioni.</em></span>
-      <span class="line">Anticipo schemi.</span>
-    </h1>
+    <!-- HERO -->
+    <section class="hero">
 
-    <div class="hero-body">
-      <p class="hero-desc">
-        Progetto e costruisco tra grafica, web e codice. 
-        <br>Ragiono per sistemi, uso l’AI come leva e non come scorciatoia. 
-        <br>Sperimento, sbaglio, evolvo — un progetto alla volta.
+      <div class="hero-orb" aria-hidden="true"></div>
+      <div class="hero-orb-2" aria-hidden="true"></div>
+
+      <p class="hero-eyebrow">
+        Milano // Web Development // Digital Solutions
       </p>
-      <div class="hero-meta">
-        <div class="hero-skills">
-          <span class="skill-tag">Figma</span>
-          <span class="skill-tag">HTML/CSS/JS</span>
-          <span class="skill-tag">Python</span>
-          <span class="skill-tag">Botpress</span>
-          <span class="skill-tag">Godot</span>
-          <span class="skill-tag">WordPress</span>
+
+      <h1 class="hero-title">
+        <span class="line">Progetto esperienze.</span>
+        <span class="line">Sviluppo <em>soluzioni.</em></span>
+        <span class="line">Trasformo idee in realtà.</span>
+      </h1>
+
+      <div class="hero-body">
+
+        <p class="hero-desc">
+          Sono Eleonora, Junior Web Developer con background in ambito IT/ICT.
+          <br>
+          Unisco sviluppo web, progettazione digitale e tecnologie AI
+          per realizzare soluzioni funzionali e intuitive.
+          <br>
+          Mi piace analizzare i problemi, sperimentare nuove tecnologie
+          e trasformare le idee in progetti concreti.
+        </p>
+
+        <div class="hero-meta">
+
+          <div class="hero-skills">
+            <span class="skill-tag">HTML / CSS / JS</span>
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">PHP</span>
+            <span class="skill-tag">Figma</span>
+            <span class="skill-tag">AI Solutions</span>
+            <span class="skill-tag">WordPress</span>
+          </div>
+
+          <a href="#progetti" class="hero-cta">
+            Esplora i progetti
+
+            <svg width="14" height="14"
+              viewBox="0 0 14 14" fill="none">
+              <path d="M2 12L12 2M12 2H5M12 2v7"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"/>
+            </svg>
+          </a>
+
         </div>
-        <a href="#progetti" class="hero-cta" aria-label="Vai ai progetti">
-          Start mission
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-            <path d="M2 12L12 2M12 2H5M12 2v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-        </a>
       </div>
+    </section>
+
+
+    <!-- PROGETTI -->
+    <section class="section" id="progetti">
+
+      <div class="section-header">
+        <div>
+          <p class="section-label">
+            Selected works // progetti selezionati
+          </p>
+          <h2 class="section-title">Progetti</h2>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- 01 CHATBOT -->
+        <article class="card">
+
+          <a href="chatbot_aziendale.html"
+            aria-label="Scopri il progetto Chatbot Aziendale">
+
+            <div class="card-thumb">
+              <div class="card-thumb-placeholder">
+                <svg class="thumb-icon"
+                  viewBox="0 0 48 48" fill="none"
+                  stroke="currentColor" stroke-width="1.2">
+                  <rect x="6" y="10" width="36" height="26" rx="4"/>
+                  <path d="M16 20h16M16 26h10"/>
+                  <circle cx="34" cy="34" r="6" fill="var(--bg)"/>
+                  <path d="M31 34h6M34 31v6" stroke-width="1.5"/>
+                </svg>
+              </div>
+            </div>
+
+          </a>
+
+          <div class="card-body">
+
+            <div class="card-top">
+              <span class="card-tag">AI & Automation</span>
+              <span class="card-status status-live">Live</span>
+            </div>
+
+            <h3 class="card-title">Chatbot Aziendale</h3>
+
+            <p class="card-desc">
+              Assistente conversazionale progettato per supportare
+              l'assistenza clienti attraverso workflow guidati,
+              knowledge base e interazioni strutturate.
+            </p>
+
+            <div class="card-footer">
+
+              <div class="card-tech">
+                <span>Botpress</span>
+                <span>AI</span>
+                <span>Workflow</span>
+              </div>
+
+              <a href="chatbot_aziendale.html"
+                class="card-arrow"
+                aria-label="Apri progetto Chatbot Aziendale">
+                <svg width="14" height="14"
+                  viewBox="0 0 14 14" fill="none">
+                  <path d="M2 12L12 2M12 2H5M12 2v7"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"/>
+                </svg>
+              </a>
+
+            </div>
+          </div>
+        </article>
+
+
+        <!-- 02 GIOCO TESI -->
+        <article class="card">
+
+          <a href="gioco_interattivo.html"
+            aria-label="Scopri il progetto Gioco Interattivo 2D">
+
+            <div class="card-thumb">
+              <div class="card-thumb-placeholder">
+                <svg class="thumb-icon"
+                  viewBox="0 0 48 48" fill="none"
+                  stroke="currentColor" stroke-width="1.2">
+                  <rect x="6" y="14" width="36" height="24" rx="4"/>
+                  <circle cx="16" cy="26" r="4"/>
+                  <circle cx="32" cy="26" r="4"/>
+                  <path d="M14 26h4M16 24v4M30 26h4"/>
+                </svg>
+              </div>
+            </div>
+
+          </a>
+
+          <div class="card-body">
+
+            <div class="card-top">
+              <span class="card-tag">Progetto di tesi</span>
+              <span class="card-status status-done">Completato</span>
+            </div>
+
+            <h3 class="card-title">Gioco Interattivo 2D</h3>
+
+            <p class="card-desc">
+              Progetto videoludico sviluppato come lavoro di tesi.
+              Sperimentazione con Godot, meccaniche di gioco
+              personalizzate e integrazioni AI.
+            </p>
+
+            <div class="card-footer">
+
+              <div class="card-tech">
+                <span>Godot</span>
+                <span>GDScript</span>
+                <span>AI</span>
+              </div>
+
+              <a href="gioco_interattivo.html"
+                class="card-arrow"
+                aria-label="Apri progetto Gioco Interattivo">
+                <svg width="14" height="14"
+                  viewBox="0 0 14 14" fill="none">
+                  <path d="M2 12L12 2M12 2H5M12 2v7"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"/>
+                </svg>
+              </a>
+
+            </div>
+          </div>
+        </article>
+
+
+        <!-- 03 DASHBOARD -->
+        <article class="card">
+
+          <a href="dashboard_preventivi.html"
+            aria-label="Scopri il progetto Dashboard Preventivi">
+
+            <div class="card-thumb">
+              <div class="card-thumb-placeholder">
+                <svg class="thumb-icon"
+                  viewBox="0 0 48 48" fill="none"
+                  stroke="currentColor" stroke-width="1.2">
+                  <rect x="6" y="8" width="36" height="32" rx="4"/>
+                  <path d="M6 16h36M14 24h8M14 30h12M14 36h6"/>
+                  <rect x="28" y="24" width="10" height="12" rx="2"/>
+                </svg>
+              </div>
+            </div>
+
+          </a>
+
+          <div class="card-body">
+
+            <div class="card-top">
+              <span class="card-tag">Web Application</span>
+              <span class="card-status status-paused">In pausa</span>
+            </div>
+
+            <h3 class="card-title">Dashboard Preventivi</h3>
+
+            <p class="card-desc">
+              Applicazione web per la creazione e gestione
+              di preventivi, progettata con una struttura
+              modulare e possibilità di evoluzione futura.
+            </p>
+
+            <div class="card-footer">
+
+              <div class="card-tech">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+                <span>Python</span>
+              </div>
+
+              <a href="dashboard_preventivi.html"
+                class="card-arrow"
+                aria-label="Apri progetto Dashboard Preventivi">
+                <svg width="14" height="14"
+                  viewBox="0 0 14 14" fill="none">
+                  <path d="M2 12L12 2M12 2H5M12 2v7"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"/>
+                </svg>
+              </a>
+
+            </div>
+          </div>
+        </article>
+
+
+        <!-- 04 BLOOMOS -->
+        <article class="card">
+
+          <a href="project_bloomos.html"
+            aria-label="Scopri il progetto BloomOS">
+
+            <div class="card-thumb">
+              <div class="card-thumb-placeholder">
+                <svg class="thumb-icon"
+                  viewBox="0 0 48 48" fill="none"
+                  stroke="currentColor" stroke-width="1.2">
+                  <circle cx="24" cy="24" r="8"/>
+                  <path d="M24 6v6M24 36v6M6 24h6M36 24h6M10.1 10.1l4.2 4.2M33.7 33.7l4.2 4.2M10.1 37.9l4.2-4.2M33.7 14.3l4.2-4.2"/>
+                </svg>
+              </div>
+            </div>
+
+          </a>
+
+          <div class="card-body">
+
+            <div class="card-top">
+              <span class="card-tag">Product Design</span>
+              <span class="card-status status-wip">In sviluppo</span>
+            </div>
+
+            <h3 class="card-title">BloomOS</h3>
+
+            <p class="card-desc">
+              Ecosistema digitale per l'organizzazione personale,
+              progettato per integrare pianificazione, monitoraggio
+              delle attività e un'esperienza motivazionale.
+            </p>
+
+            <div class="card-footer">
+
+              <div class="card-tech">
+                <span>Figma</span>
+                <span>UI/UX</span>
+                <span>Product Design</span>
+              </div>
+
+              <a href="project_bloomos.html"
+                class="card-arrow"
+                aria-label="Apri progetto BloomOS">
+                <svg width="14" height="14"
+                  viewBox="0 0 14 14" fill="none">
+                  <path d="M2 12L12 2M12 2H5M12 2v7"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"/>
+                </svg>
+              </a>
+
+            </div>
+          </div>
+        </article>
+
+
+        <!-- 05 COR TENEBRIS -->
+        <article class="card">
+
+          <a href="project_game_bloomos.html"
+            aria-label="Scopri il progetto COR TENEBRIS">
+
+            <div class="card-thumb">
+              <div class="card-thumb-placeholder">
+                <svg class="thumb-icon"
+                  viewBox="0 0 48 48" fill="none"
+                  stroke="currentColor" stroke-width="1.2">
+                  <path d="M24 8l4 8h9l-7 6 3 9-9-6-9 6 3-9-7-6h9z"/>
+                  <path d="M12 32l-4 8M36 32l4 8M12 40h24"/>
+                </svg>
+              </div>
+            </div>
+
+          </a>
+
+          <div class="card-body">
+
+            <div class="card-top">
+              <span class="card-tag">Game Development</span>
+              <span class="card-status status-wip">In sviluppo</span>
+            </div>
+
+            <h3 class="card-title">COR TENEBRIS</h3>
+
+            <p class="card-desc">
+              Progetto videoludico 2.5D dallo stile gothic,
+              che combina world building, game design,
+              narrazione e sperimentazione grafica.
+            </p>
+
+            <div class="card-footer">
+
+              <div class="card-tech">
+                <span>Godot</span>
+                <span>Blender</span>
+                <span>Game Design</span>
+              </div>
+
+              <a href="project_game_bloomos.html"
+                class="card-arrow"
+                aria-label="Apri progetto COR TENEBRIS">
+                <svg width="14" height="14"
+                  viewBox="0 0 14 14" fill="none">
+                  <path d="M2 12L12 2M12 2H5M12 2v7"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"/>
+                </svg>
+              </a>
+
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- APPROCCIO -->
+    <section class="section section--alt" id="approccio">
+
+      <div class="section-header">
+        <div>
+          <p class="section-label">
+            Working method // come lavoro
+          </p>
+          <h2 class="section-title">Approccio</h2>
+        </div>
+      </div>
+
+      <div class="values-grid">
+
+        <div class="value-item">
+          <div class="value-num">01</div>
+
+          <h3 class="value-title">Analisi e comprensione</h3>
+
+          <p class="value-desc">
+            Ogni progetto inizia dalla comprensione del problema.
+            Analizzo il contesto, individuo le necessità
+            e definisco gli obiettivi prima di scegliere
+            strumenti e tecnologie.
+          </p>
+        </div>
+
+        <div class="value-item">
+          <div class="value-num">02</div>
+
+          <h3 class="value-title">Progettazione</h3>
+
+          <p class="value-desc">
+            Organizzo le idee e definisco la struttura.
+            Progetto soluzioni funzionali, intuitive
+            e coerenti con gli obiettivi del progetto.
+          </p>
+        </div>
+
+        <div class="value-item">
+          <div class="value-num">03</div>
+
+          <h3 class="value-title">Sviluppo e sperimentazione</h3>
+
+          <p class="value-desc">
+            Trasformo il progetto in una soluzione concreta.
+            Sperimentare nuove tecnologie, testare approcci
+            differenti e imparare facendo sono parte
+            integrante del mio processo.
+          </p>
+        </div>
+
+        <div class="value-item">
+          <div class="value-num">04</div>
+
+          <h3 class="value-title">Test e miglioramento</h3>
+
+          <p class="value-desc">
+            Verifico il funzionamento, individuo eventuali
+            criticità e miglioro progressivamente il risultato.
+            Ogni progetto è un'occasione per consolidare
+            competenze e acquisirne di nuove.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+
+
+<!-- STRUMENTI — DIGITAL WORKBENCH -->
+<section class="section tools-section" id="strumenti">
+
+  <div class="section-header">
+    <div>
+      <p class="section-label">Digital workspace // my toolkit</p>
+      <h2 class="section-title">Strumenti</h2>
     </div>
-  </section>
+    <span class="tools-counter">TOOLKIT — 05 MODULES</span>
+  </div>
 
-  <!-- PROGETTI -->
-  <section class="section" id="progetti">
-    <div class="section-header">
-      <div>
-        <p class="section-label">Mission log // lavori selezionati</p>
-        <h2 class="section-title">Progetti</h2>
+  <div class="tools-board">
+
+    <!-- DESIGN -->
+    <article class="tool-module">
+      <div class="tool-module-head">
+        <span class="tool-index">01 / CREATIVE</span>
+        <span class="tool-symbol">✳</span>
       </div>
-    </div>
-
-    <div class="projects-grid">
-
-      <!-- 1 Chatbot -->
-      <article class="card">
-        <a href="chatbot_aziendale.html" aria-label="Apri il progetto Chatbot Aziendale">
-          <div class="card-thumb">
-            <div class="card-thumb-placeholder">
-              <svg class="thumb-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
-                <rect x="6" y="10" width="36" height="26" rx="4"/>
-                <path d="M16 20h16M16 26h10"/><circle cx="34" cy="34" r="6" fill="var(--bg)"/>
-                <path d="M31 34h6M34 31v6" stroke-width="1.5"/>
-              </svg>
-            </div>
-          </div>
-        </a>
-        <div class="card-body">
-          <div class="card-top">
-            <span class="card-tag">Aziendale</span>
-            <span class="card-status status-live">Live</span>
-          </div>
-          <h3 class="card-title">Chatbot Aziendale</h3>
-          <p class="card-desc">Assistente conversazionale per l'assistenza clienti. Architettura modulare a workflow, knowledge base integrata, interazione guidata.</p>
-          <div class="card-footer">
-            <div class="card-tech">
-              <span>Botpress</span><span>AI</span><span>Workflow</span>
-            </div>
-            <a href="chatbot_aziendale.html" class="card-arrow" aria-label="Apri progetto">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                <path d="M2 12L12 2M12 2H5M12 2v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <!-- 2 Gioco tesi -->
-      <article class="card">
-        <a href="gioco_interattivo.html" aria-label="Apri il progetto Gioco Interattivo 2D">
-          <div class="card-thumb">
-            <div class="card-thumb-placeholder">
-              <svg class="thumb-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
-                <rect x="6" y="14" width="36" height="24" rx="4"/>
-                <circle cx="16" cy="26" r="4"/><circle cx="32" cy="26" r="4"/>
-                <path d="M14 26h4M16 24v4M30 26h4"/>
-              </svg>
-            </div>
-          </div>
-        </a>
-        <div class="card-body">
-          <div class="card-top">
-            <span class="card-tag">Tesi</span>
-            <span class="card-status status-done">Completato</span>
-          </div>
-          <h3 class="card-title">Gioco Interattivo 2D</h3>
-          <p class="card-desc">Gioco 2D sviluppato come progetto di tesi, costruito in Godot con meccaniche personalizzate e integrazioni AI.</p>
-          <div class="card-footer">
-            <div class="card-tech">
-              <span>Godot</span><span>GDScript</span><span>AI</span>
-            </div>
-            <a href="gioco_interattivo.html" class="card-arrow" aria-label="Apri progetto">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                <path d="M2 12L12 2M12 2H5M12 2v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <!-- 3 Dashboard -->
-      <article class="card">
-        <a href="dashboard_preventivi.html" aria-label="Apri il progetto Dashboard Preventivi">
-          <div class="card-thumb">
-            <div class="card-thumb-placeholder">
-              <svg class="thumb-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
-                <rect x="6" y="8" width="36" height="32" rx="4"/>
-                <path d="M6 16h36M14 24h8M14 30h12M14 36h6"/>
-                <rect x="28" y="24" width="10" height="12" rx="2"/>
-              </svg>
-            </div>
-          </div>
-        </a>
-        <div class="card-body">
-          <div class="card-top">
-            <span class="card-tag">Personale</span>
-            <span class="card-status status-paused">In pausa</span>
-          </div>
-          <h3 class="card-title">Dashboard Preventivi</h3>
-          <p class="card-desc">Web app per creare preventivi online e offline, progettata con un'architettura pronta per l'integrazione AI futura.</p>
-          <div class="card-footer">
-            <div class="card-tech">
-              <span>HTML</span><span>CSS</span><span>JS</span><span>Python</span>
-            </div>
-            <a href="dashboard_preventivi.html" class="card-arrow" aria-label="Apri progetto">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                <path d="M2 12L12 2M12 2H5M12 2v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <!-- 4 BloomOS -->
-      <article class="card">
-        <a href="project_bloomos.html" aria-label="Apri il progetto BloomOS">
-          <div class="card-thumb">
-            <div class="card-thumb-placeholder">
-              <svg class="thumb-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
-                <circle cx="24" cy="24" r="8"/>
-                <path d="M24 6v6M24 36v6M6 24h6M36 24h6M10.1 10.1l4.2 4.2M33.7 33.7l4.2 4.2M10.1 37.9l4.2-4.2M33.7 14.3l4.2-4.2"/>
-              </svg>
-            </div>
-          </div>
-        </a>
-        <div class="card-body">
-          <div class="card-top">
-            <span class="card-tag">App · In corso</span>
-            <span class="card-status status-wip">WIP</span>
-          </div>
-          <h3 class="card-title">BloomOS</h3>
-          <p class="card-desc">App per pianificare la propria vita e tenere traccia del proprio giardino interiore. Due layer: funzionale ed emotivo. Un ecosistema, non un'app.</p>
-          <div class="card-footer">
-            <div class="card-tech">
-              <span>Design system</span><span>UX</span><span>Figma</span>
-            </div>
-            <a href="project_bloomos.html" class="card-arrow" aria-label="Apri progetto">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                <path d="M2 12L12 2M12 2H5M12 2v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <!-- 5 Nuovo gioco -->
-      <article class="card">
-        <a href="project_game_bloomos.html" aria-label="Apri il progetto nuovo gioco">
-          <div class="card-thumb">
-            <div class="card-thumb-placeholder">
-              <svg class="thumb-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
-                <path d="M24 8l4 8h9l-7 6 3 9-9-6-9 6 3-9-7-6h9z"/>
-                <path d="M12 32l-4 8M36 32l4 8M12 40h24"/>
-              </svg>
-            </div>
-          </div>
-        </a>
-        <div class="card-body">
-          <div class="card-top">
-            <span class="card-tag">Game · In corso</span>
-            <span class="card-status status-wip">WIP</span>
-          </div>
-          <h3 class="card-title">Nuovo Gioco</h3>
-          <p class="card-desc">Evoluzione del gioco di tesi, questa volta con una filosofia narrativa ispirata a BloomOS: crescita, archetipi, mondo interiore come meccanica.</p>
-          <div class="card-footer">
-            <div class="card-tech">
-              <span>Godot</span><span>Narrative design</span><span>AI</span>
-            </div>
-            <a href="project_game_bloomos.html" class="card-arrow" aria-label="Apri progetto">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                <path d="M2 12L12 2M12 2H5M12 2v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- APPROCCIO -->
-  <section class="section section--alt" id="approccio">
-    <div class="section-header">
-      <div>
-        <p class="section-label">Player protocol // come lavoro</p>
-        <h2 class="section-title">Approccio</h2>
+      <h3>Design & Grafica</h3>
+      <p>Ideazione visiva, interfacce e progettazione creativa.</p>
+      <div class="tool-cloud">
+        <span>Figma</span>
+        <span>FigJam</span>
+        <span>Canva</span>
+        <span>Blender</span>
+        <span>Godot Engine</span>
       </div>
-    </div>
+      <span class="tool-watermark">DESIGN</span>
+    </article>
 
-    <div class="values-grid">
-      <div class="value-item">
-        <div class="value-num">01</div>
-        <h3 class="value-title">Analizzo prima</h3>
-        <p class="value-desc">Ogni progetto inizia da una domanda: qual è il problema reale? Solo dopo cerco la soluzione. L'analisi della situazione viene prima dello strumento.</p>
+    <!-- DEVELOPMENT -->
+    <article class="tool-module tool-module--wide">
+      <div class="tool-module-head">
+        <span class="tool-index">02 / DEVELOPMENT</span>
+        <span class="tool-symbol">&lt;/&gt;</span>
       </div>
-      <div class="value-item">
-        <div class="value-num">02</div>
-        <h3 class="value-title">Costruisco con metodo</h3>
-        <p class="value-desc">Anticipo gli schemi, progetto la struttura, poi eseguo. Che sia un'interfaccia, un flusso conversazionale o un gioco — l'architettura conta sempre.</p>
-      </div>
-      <div class="value-item">
-        <div class="value-num">03</div>
-        <h3 class="value-title">Sbaglio volentieri</h3>
-        <p class="value-desc">L'errore è il feedback più onesto che esiste. Non aspetto di sapere tutto prima di iniziare — entro, esploro, sbaglio, aggiusto. Poi ricominicio meglio.</p>
-      </div>
-      <div class="value-item">
-        <div class="value-num">04</div>
-        <h3 class="value-title">Evolvo sempre</h3>
-        <p class="value-desc">Ogni progetto chiuso è una base per il successivo. Imparo velocemente, soprattutto quando ho qualcosa di concreto da costruire.</p>
-      </div>
-    </div>
-  </section>
+      <h3>Web & Development</h3>
+      <p>Ambiente di sviluppo, linguaggi e strumenti per costruire soluzioni digitali.</p>
 
-  <!-- STRUMENTI -->
-  <section class="section" id="strumenti">
-    <div class="section-header">
-      <div>
-        <p class="section-label">Tech & Design stack</p>
-        <h2 class="section-title">Strumenti</h2>
+      <div class="tool-cloud">
+        <span>HTML5</span>
+        <span>CSS3</span>
+        <span>JavaScript</span>
+        <span>PHP</span>
+        <span>Python</span>
+        <span>SQL</span>
+        <span>WordPress</span>
+        <span>Visual Studio Code</span>
+        <span>Xcode</span>
+        <span>Git</span>
+        <span>GitHub</span>
+        <span>Terminal</span>
       </div>
-    </div>
 
-    <div class="stack-grid">
-      <div class="stack-group">
-        <div class="stack-group-label">Design & Grafica</div>
-        <div class="stack-items">
-          <div class="stack-item"><span class="stack-dot"></span>Figma</div>
-          <div class="stack-item"><span class="stack-dot"></span>Canva</div>
+      <span class="tool-watermark">BUILD</span>
+    </article>
+
+    <!-- DATABASE -->
+    <article class="tool-module">
+      <div class="tool-module-head">
+        <span class="tool-index">03 / DATA</span>
+        <span class="tool-symbol">◈</span>
+      </div>
+      <h3>Database & Data</h3>
+      <p>Gestione dei dati, strutture e comunicazione tra servizi.</p>
+      <div class="tool-cloud">
+        <span>MySQL</span>
+        <span>PostgreSQL</span>
+        <span>SQLite</span>
+        <span>JSON</span>
+        <span>XML</span>
+        <span>REST API</span>
+      </div>
+      <span class="tool-watermark">DATA</span>
+    </article>
+
+    <!-- AI -->
+    <article class="tool-module">
+      <div class="tool-module-head">
+        <span class="tool-index">04 / INTELLIGENCE</span>
+        <span class="tool-symbol">✧</span>
+      </div>
+      <h3>AI & Automation</h3>
+      <p>Intelligenza artificiale, automazione e sistemi conversazionali.</p>
+      <div class="tool-cloud">
+        <span>ChatGPT</span>
+        <span>Botpress</span>
+        <span>LLM</span>
+        <span>Prompt Engineering</span>
+      </div>
+      <span class="tool-watermark">AI LAB</span>
+    </article>
+
+    <!-- PRODUCTIVITY -->
+    <article class="tool-module">
+      <div class="tool-module-head">
+        <span class="tool-index">05 / ORGANIZATION</span>
+        <span class="tool-symbol">⌘</span>
+      </div>
+      <h3>Productivity</h3>
+      <p>Organizzazione, documentazione e gestione delle attività.</p>
+      <div class="tool-cloud">
+        <span>Notion</span>
+        <span>Obsidian</span>
+        <span>Microsoft Office</span>
+      </div>
+      <span class="tool-watermark">SYSTEM</span>
+    </article>
+
+  </div>
+
+  <div class="tools-footer">
+    <span>END OF TOOLKIT</span>
+    <span>ALWAYS LEARNING <span class="tools-live-dot"></span></span>
+  </div>
+
+</section>
+
+
+    <!-- COMPETENZE -->
+    <section class="section section--alt" id="competenze">
+
+      <div class="section-header">
+        <div>
+          <p class="section-label">
+            Professional skills // capabilities
+          </p>
+          <h2 class="section-title">Competenze</h2>
         </div>
       </div>
-      <div class="stack-group">
-        <div class="stack-group-label">Web & Sviluppo</div>
-        <div class="stack-items">
-          <div class="stack-item"><span class="stack-dot"></span>HTML · CSS · JavaScript</div>
-          <div class="stack-item"><span class="stack-dot"></span>Python</div>
-          <div class="stack-item"><span class="stack-dot"></span>WordPress</div>
-          <div class="stack-item"><span class="stack-dot"></span>Visual Studio Code</div>
-        </div>
-      </div>
-      <div class="stack-group">
-        <div class="stack-group-label">AI & Altro</div>
-        <div class="stack-items">
-          <div class="stack-item"><span class="stack-dot"></span>Botpress</div>
-          <div class="stack-item"><span class="stack-dot"></span>Godot Engine</div>
-          <div class="stack-item"><span class="stack-dot"></span>LLM / Prompt engineering</div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- FOOTER -->
+      <div class="stack-grid">
+
+        <!-- WEB -->
+        <div class="stack-group">
+
+          <div class="stack-group-label">
+            Web Development
+          </div>
+
+          <div class="stack-items">
+            <div class="stack-item"><span class="stack-dot"></span>Sviluppo frontend</div>
+            <div class="stack-item"><span class="stack-dot"></span>Sviluppo backend</div>
+            <div class="stack-item"><span class="stack-dot"></span>Responsive Web Design</div>
+            <div class="stack-item"><span class="stack-dot"></span>Sviluppo e gestione siti web</div>
+            <div class="stack-item"><span class="stack-dot"></span>Gestione CMS</div>
+            <div class="stack-item"><span class="stack-dot"></span>Integrazione API</div>
+            <div class="stack-item"><span class="stack-dot"></span>Gestione database</div>
+            <div class="stack-item"><span class="stack-dot"></span>Version Control</div>
+            <div class="stack-item"><span class="stack-dot"></span>Debugging</div>
+            <div class="stack-item"><span class="stack-dot"></span>SEO di base</div>
+          </div>
+
+        </div>
+
+
+        <!-- DESIGN -->
+        <div class="stack-group">
+
+          <div class="stack-group-label">
+            UI/UX & Digital Design
+          </div>
+
+          <div class="stack-items">
+            <div class="stack-item"><span class="stack-dot"></span>UI Design</div>
+            <div class="stack-item"><span class="stack-dot"></span>UX Design</div>
+            <div class="stack-item"><span class="stack-dot"></span>Wireframing</div>
+            <div class="stack-item"><span class="stack-dot"></span>Prototipazione</div>
+            <div class="stack-item"><span class="stack-dot"></span>Design System</div>
+            <div class="stack-item"><span class="stack-dot"></span>Creazione mockup</div>
+            <div class="stack-item"><span class="stack-dot"></span>Progettazione interfacce</div>
+            <div class="stack-item"><span class="stack-dot"></span>Visual Design</div>
+          </div>
+
+        </div>
+
+
+        <!-- AI -->
+        <div class="stack-group">
+
+          <div class="stack-group-label">
+            AI & Digital Solutions
+          </div>
+
+          <div class="stack-items">
+            <div class="stack-item"><span class="stack-dot"></span>Prompt Engineering</div>
+            <div class="stack-item"><span class="stack-dot"></span>AI-Assisted Development</div>
+            <div class="stack-item"><span class="stack-dot"></span>Progettazione chatbot</div>
+            <div class="stack-item"><span class="stack-dot"></span>Progettazione workflow</div>
+            <div class="stack-item"><span class="stack-dot"></span>Automazione dei processi</div>
+            <div class="stack-item"><span class="stack-dot"></span>Integrazione strumenti AI</div>
+          </div>
+
+        </div>
+
+
+        <!-- IT -->
+        <div class="stack-group">
+
+          <div class="stack-group-label">
+            IT & Technical Support
+          </div>
+
+          <div class="stack-items">
+            <div class="stack-item"><span class="stack-dot"></span>Supporto tecnico IT</div>
+            <div class="stack-item"><span class="stack-dot"></span>Troubleshooting hardware e software</div>
+            <div class="stack-item"><span class="stack-dot"></span>Gestione sistemi operativi</div>
+            <div class="stack-item"><span class="stack-dot"></span>Gestione hosting e servizi email</div>
+            <div class="stack-item"><span class="stack-dot"></span>Networking</div>
+            <div class="stack-item"><span class="stack-dot"></span>Supporto sistemistico</div>
+            <div class="stack-item"><span class="stack-dot"></span>Infrastrutture IT</div>
+          </div>
+
+        </div>
+
+
+        <!-- SOFT SKILLS -->
+        <div class="stack-group">
+
+          <div class="stack-group-label">
+            Soft Skills
+          </div>
+
+          <div class="stack-items">
+            <div class="stack-item"><span class="stack-dot"></span>Problem Solving</div>
+            <div class="stack-item"><span class="stack-dot"></span>Pensiero Analitico</div>
+            <div class="stack-item"><span class="stack-dot"></span>Autonomia Operativa</div>
+            <div class="stack-item"><span class="stack-dot"></span>Apprendimento Continuo</div>
+            <div class="stack-item"><span class="stack-dot"></span>Adattabilità</div>
+            <div class="stack-item"><span class="stack-dot"></span>Creatività</div>
+            <div class="stack-item"><span class="stack-dot"></span>Gestione delle Priorità</div>
+            <div class="stack-item"><span class="stack-dot"></span>Attenzione ai dettagli</div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER / CONTATTI -->
   <footer class="footer" id="contatti">
+
     <div class="footer-top">
+
       <div>
-        <p class="footer-name">Costruire<br>sempre per divertirsi.</p>
-        <p class="footer-tagline">In modalità builder: focus sui miei progetti, zero spazio per il superfluo.</p>
+        <p class="footer-name">
+          Idee da sviluppare.<br>
+          Soluzioni da costruire.
+        </p>
+
+        <p class="footer-tagline">
+          Ogni progetto è un'opportunità per imparare,
+          sperimentare e creare qualcosa di concreto.
+        </p>
       </div>
+
       <div class="footer-right">
-        <a href="mailto:elegrn97@yahoo.com" class="contact-email">elegrn97@yahoo.com</a>
+
+        <a href="mailto:elegrn97@yahoo.com"
+          class="contact-email">
+          elegrn97@yahoo.com
+        </a>
+
         <div class="footer-socials">
-          <a href="https://github.com/eleonoragiarruzzo-9777" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://www.linkedin.com/in/eleonora-giarruzzo/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+
+          <a href="https://github.com/eleonoragiarruzzo-9777"
+            target="_blank"
+            rel="noopener noreferrer">
+            GitHub
+          </a>
+
+          <a href="https://www.linkedin.com/in/eleonora-giarruzzo/"
+            target="_blank"
+            rel="noopener noreferrer">
+            LinkedIn
+          </a>
+
         </div>
       </div>
     </div>
+
     <div class="footer-bottom">
-      <span>© 2026 Eleonora</span>
+
+      <span>© 2026 Eleonora Giarruzzo</span>
+
       <span class="footer-status">
         <span class="status-dot"></span>
-        cerco l'impatto giusto.
+        Sempre in evoluzione.
       </span>
+
     </div>
   </footer>
 
+
   <script src="main.js" defer></script>
+
 </body>
 </html>
