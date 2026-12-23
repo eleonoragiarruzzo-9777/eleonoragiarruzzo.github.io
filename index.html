@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="it" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Eleonora Giarruzzo — Web Developer & Digital Portfolio</title>
+  <title>Eleonora Giarruzzo | Portfolio</title>
 
   <meta name="description"
     content="Portfolio di Eleonora Giarruzzo. Web Development, Digital Design, AI Solutions e IT/ICT. Scopri progetti, competenze e strumenti." />
@@ -19,7 +18,7 @@
     content="Web Development, Digital Design e AI Solutions." />
 
   <link rel="icon" type="image/svg+xml" href="logo_portfolio.svg" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="styles.css" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -41,7 +40,7 @@
 
     <div class="nav-right">
 
-      <ul class="nav-links">
+      <ul class="nav-links" id="navLinks">
         <li><a href="#progetti">Progetti</a></li>
         <li><a href="#approccio">Approccio</a></li>
         <li><a href="#strumenti">Strumenti</a></li>
@@ -80,8 +79,23 @@
         </svg>
       </button>
 
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        type="button"
+        aria-label="Apri menu di navigazione"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
     </div>
   </nav>
+
+  <div class="nav-backdrop" id="navBackdrop" hidden></div>
 
 
   <main id="main">
@@ -529,125 +543,124 @@
     </section>
 
 
+    <!-- STRUMENTI — DIGITAL WORKBENCH -->
+    <section class="section tools-section" id="strumenti">
 
-<!-- STRUMENTI — DIGITAL WORKBENCH -->
-<section class="section tools-section" id="strumenti">
-
-  <div class="section-header">
-    <div>
-      <p class="section-label">Digital workspace // my toolkit</p>
-      <h2 class="section-title">Strumenti</h2>
-    </div>
-    <span class="tools-counter">TOOLKIT — 05 MODULES</span>
-  </div>
-
-  <div class="tools-board">
-
-    <!-- DESIGN -->
-    <article class="tool-module">
-      <div class="tool-module-head">
-        <span class="tool-index">01 / CREATIVE</span>
-        <span class="tool-symbol">✳</span>
-      </div>
-      <h3>Design & Grafica</h3>
-      <p>Ideazione visiva, interfacce e progettazione creativa.</p>
-      <div class="tool-cloud">
-        <span>Figma</span>
-        <span>FigJam</span>
-        <span>Canva</span>
-        <span>Blender</span>
-        <span>Godot Engine</span>
-      </div>
-      <span class="tool-watermark">DESIGN</span>
-    </article>
-
-    <!-- DEVELOPMENT -->
-    <article class="tool-module tool-module--wide">
-      <div class="tool-module-head">
-        <span class="tool-index">02 / DEVELOPMENT</span>
-        <span class="tool-symbol">&lt;/&gt;</span>
-      </div>
-      <h3>Web & Development</h3>
-      <p>Ambiente di sviluppo, linguaggi e strumenti per costruire soluzioni digitali.</p>
-
-      <div class="tool-cloud">
-        <span>HTML5</span>
-        <span>CSS3</span>
-        <span>JavaScript</span>
-        <span>PHP</span>
-        <span>Python</span>
-        <span>SQL</span>
-        <span>WordPress</span>
-        <span>Visual Studio Code</span>
-        <span>Xcode</span>
-        <span>Git</span>
-        <span>GitHub</span>
-        <span>Terminal</span>
+      <div class="section-header">
+        <div>
+          <p class="section-label">Digital workspace // my toolkit</p>
+          <h2 class="section-title">Strumenti</h2>
+        </div>
+        <span class="tools-counter">TOOLKIT — 05 MODULES</span>
       </div>
 
-      <span class="tool-watermark">BUILD</span>
-    </article>
+      <div class="tools-board">
 
-    <!-- DATABASE -->
-    <article class="tool-module">
-      <div class="tool-module-head">
-        <span class="tool-index">03 / DATA</span>
-        <span class="tool-symbol">◈</span>
-      </div>
-      <h3>Database & Data</h3>
-      <p>Gestione dei dati, strutture e comunicazione tra servizi.</p>
-      <div class="tool-cloud">
-        <span>MySQL</span>
-        <span>PostgreSQL</span>
-        <span>SQLite</span>
-        <span>JSON</span>
-        <span>XML</span>
-        <span>REST API</span>
-      </div>
-      <span class="tool-watermark">DATA</span>
-    </article>
+        <!-- DESIGN -->
+        <article class="tool-module">
+          <div class="tool-module-head">
+            <span class="tool-index">01 / CREATIVE</span>
+            <span class="tool-symbol">✳</span>
+          </div>
+          <h3>Design & Grafica</h3>
+          <p>Ideazione visiva, interfacce e progettazione creativa.</p>
+          <div class="tool-cloud">
+            <span>Figma</span>
+            <span>FigJam</span>
+            <span>Canva</span>
+            <span>Blender</span>
+            <span>Godot Engine</span>
+          </div>
+          <span class="tool-watermark">DESIGN</span>
+        </article>
 
-    <!-- AI -->
-    <article class="tool-module">
-      <div class="tool-module-head">
-        <span class="tool-index">04 / INTELLIGENCE</span>
-        <span class="tool-symbol">✧</span>
-      </div>
-      <h3>AI & Automation</h3>
-      <p>Intelligenza artificiale, automazione e sistemi conversazionali.</p>
-      <div class="tool-cloud">
-        <span>ChatGPT</span>
-        <span>Botpress</span>
-        <span>LLM</span>
-        <span>Prompt Engineering</span>
-      </div>
-      <span class="tool-watermark">AI LAB</span>
-    </article>
+        <!-- DEVELOPMENT -->
+        <article class="tool-module tool-module--wide">
+          <div class="tool-module-head">
+            <span class="tool-index">02 / DEVELOPMENT</span>
+            <span class="tool-symbol">&lt;/&gt;</span>
+          </div>
+          <h3>Web & Development</h3>
+          <p>Ambiente di sviluppo, linguaggi e strumenti per costruire soluzioni digitali.</p>
 
-    <!-- PRODUCTIVITY -->
-    <article class="tool-module">
-      <div class="tool-module-head">
-        <span class="tool-index">05 / ORGANIZATION</span>
-        <span class="tool-symbol">⌘</span>
+          <div class="tool-cloud">
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>JavaScript</span>
+            <span>PHP</span>
+            <span>Python</span>
+            <span>SQL</span>
+            <span>WordPress</span>
+            <span>Visual Studio Code</span>
+            <span>Xcode</span>
+            <span>Git</span>
+            <span>GitHub</span>
+            <span>Terminal</span>
+          </div>
+
+          <span class="tool-watermark">BUILD</span>
+        </article>
+
+        <!-- DATABASE -->
+        <article class="tool-module">
+          <div class="tool-module-head">
+            <span class="tool-index">03 / DATA</span>
+            <span class="tool-symbol">◈</span>
+          </div>
+          <h3>Database & Data</h3>
+          <p>Gestione dei dati, strutture e comunicazione tra servizi.</p>
+          <div class="tool-cloud">
+            <span>MySQL</span>
+            <span>PostgreSQL</span>
+            <span>SQLite</span>
+            <span>JSON</span>
+            <span>XML</span>
+            <span>REST API</span>
+          </div>
+          <span class="tool-watermark">DATA</span>
+        </article>
+
+        <!-- AI -->
+        <article class="tool-module">
+          <div class="tool-module-head">
+            <span class="tool-index">04 / INTELLIGENCE</span>
+            <span class="tool-symbol">✧</span>
+          </div>
+          <h3>AI & Automation</h3>
+          <p>Intelligenza artificiale, automazione e sistemi conversazionali.</p>
+          <div class="tool-cloud">
+            <span>ChatGPT</span>
+            <span>Botpress</span>
+            <span>LLM</span>
+            <span>Prompt Engineering</span>
+          </div>
+          <span class="tool-watermark">AI LAB</span>
+        </article>
+
+        <!-- PRODUCTIVITY -->
+        <article class="tool-module">
+          <div class="tool-module-head">
+            <span class="tool-index">05 / ORGANIZATION</span>
+            <span class="tool-symbol">⌘</span>
+          </div>
+          <h3>Productivity</h3>
+          <p>Organizzazione, documentazione e gestione delle attività.</p>
+          <div class="tool-cloud">
+            <span>Notion</span>
+            <span>Obsidian</span>
+            <span>Microsoft Office</span>
+          </div>
+          <span class="tool-watermark">SYSTEM</span>
+        </article>
+
       </div>
-      <h3>Productivity</h3>
-      <p>Organizzazione, documentazione e gestione delle attività.</p>
-      <div class="tool-cloud">
-        <span>Notion</span>
-        <span>Obsidian</span>
-        <span>Microsoft Office</span>
+
+      <div class="tools-footer">
+        <span>END OF TOOLKIT</span>
+        <span>ALWAYS LEARNING <span class="tools-live-dot"></span></span>
       </div>
-      <span class="tool-watermark">SYSTEM</span>
-    </article>
 
-  </div>
-
-  <div class="tools-footer">
-    <span>END OF TOOLKIT</span>
-    <span>ALWAYS LEARNING <span class="tools-live-dot"></span></span>
-  </div>
-
-</section>
+    </section>
 
 
     <!-- COMPETENZE -->
@@ -666,11 +679,7 @@
 
         <!-- WEB -->
         <div class="stack-group">
-
-          <div class="stack-group-label">
-            Web Development
-          </div>
-
+          <div class="stack-group-label">Web Development</div>
           <div class="stack-items">
             <div class="stack-item"><span class="stack-dot"></span>Sviluppo frontend</div>
             <div class="stack-item"><span class="stack-dot"></span>Sviluppo backend</div>
@@ -683,17 +692,11 @@
             <div class="stack-item"><span class="stack-dot"></span>Debugging</div>
             <div class="stack-item"><span class="stack-dot"></span>SEO di base</div>
           </div>
-
         </div>
-
 
         <!-- DESIGN -->
         <div class="stack-group">
-
-          <div class="stack-group-label">
-            UI/UX & Digital Design
-          </div>
-
+          <div class="stack-group-label">UI/UX & Digital Design</div>
           <div class="stack-items">
             <div class="stack-item"><span class="stack-dot"></span>UI Design</div>
             <div class="stack-item"><span class="stack-dot"></span>UX Design</div>
@@ -704,17 +707,11 @@
             <div class="stack-item"><span class="stack-dot"></span>Progettazione interfacce</div>
             <div class="stack-item"><span class="stack-dot"></span>Visual Design</div>
           </div>
-
         </div>
-
 
         <!-- AI -->
         <div class="stack-group">
-
-          <div class="stack-group-label">
-            AI & Digital Solutions
-          </div>
-
+          <div class="stack-group-label">AI & Digital Solutions</div>
           <div class="stack-items">
             <div class="stack-item"><span class="stack-dot"></span>Prompt Engineering</div>
             <div class="stack-item"><span class="stack-dot"></span>AI-Assisted Development</div>
@@ -723,17 +720,11 @@
             <div class="stack-item"><span class="stack-dot"></span>Automazione dei processi</div>
             <div class="stack-item"><span class="stack-dot"></span>Integrazione strumenti AI</div>
           </div>
-
         </div>
-
 
         <!-- IT -->
         <div class="stack-group">
-
-          <div class="stack-group-label">
-            IT & Technical Support
-          </div>
-
+          <div class="stack-group-label">IT & Technical Support</div>
           <div class="stack-items">
             <div class="stack-item"><span class="stack-dot"></span>Supporto tecnico IT</div>
             <div class="stack-item"><span class="stack-dot"></span>Troubleshooting hardware e software</div>
@@ -743,17 +734,11 @@
             <div class="stack-item"><span class="stack-dot"></span>Supporto sistemistico</div>
             <div class="stack-item"><span class="stack-dot"></span>Infrastrutture IT</div>
           </div>
-
         </div>
-
 
         <!-- SOFT SKILLS -->
         <div class="stack-group">
-
-          <div class="stack-group-label">
-            Soft Skills
-          </div>
-
+          <div class="stack-group-label">Soft Skills</div>
           <div class="stack-items">
             <div class="stack-item"><span class="stack-dot"></span>Problem Solving</div>
             <div class="stack-item"><span class="stack-dot"></span>Pensiero Analitico</div>
@@ -764,7 +749,6 @@
             <div class="stack-item"><span class="stack-dot"></span>Gestione delle Priorità</div>
             <div class="stack-item"><span class="stack-dot"></span>Attenzione ai dettagli</div>
           </div>
-
         </div>
 
       </div>
