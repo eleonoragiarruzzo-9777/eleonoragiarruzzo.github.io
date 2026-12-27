@@ -8,6 +8,114 @@
   min-height: 100vh;
 }
 
+/* Barra avanzamento progetti subito sotto la navbar */
+.project-progress-bar {
+  position: sticky;
+  top: var(--nav-h);
+  margin-bottom: 30px;
+  z-index: 150;
+  background: var(--nav-bg);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 48px;
+}
+
+.project-progress-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 20px;
+}
+
+.project-progress-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.project-progress-value {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.project-progress-track {
+  height: 6px;
+  background: var(--bg-3);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.project-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--peach), var(--coral));
+}
+
+/* Lista progetti in orizzontale */
+.project-steps-strip {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.project-steps-strip li {
+  flex-shrink: 0;
+}
+
+.project-steps-strip a {
+  display: inline-block;
+  color: var(--text-muted);
+  padding: 4px 8px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.project-steps-strip .is-current a {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+/* Evita doppio offset con .project-progress-bar sticky */
+.project-main {
+  padding-top: 0;
+}
+
+@media (max-width: 900px) {
+  .project-progress-bar {
+    padding: 10px 20px;
+  }
+
+  .project-progress-inner {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .project-steps-strip {
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+}
+
 /* HERO */
 .project-hero {
   padding: 64px 48px 60px;

@@ -3,48 +3,107 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nuovo Gioco — eleonora.dev</title>
+  <title>Nuovo Gioco | Portfolio</title>
   <link rel="icon" type="image/svg+xml" href="logo_portfolio.svg" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="project.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Inter:wght@400;450;500;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 </head>
-<body>
+<body data-project="game_bloomos" data-project-progress="35">
 
-  <nav class="nav">
-    <a href="index.html" class="nav-logo" aria-label="Home">
+  <a href="#main" class="skip-link" data-i18n="skipLink">Salta al contenuto</a>
+
+  <!-- NAVIGATION -->
+  <nav class="nav" aria-label="Navigazione principale">
+    <a href="index.html" class="nav-logo" aria-label="Eleonora - Homepage">
       <img class="logo-icon" src="logo_portfolio.svg" alt="" />
-      Eleonora
+      Eleonora | Portfolio
     </a>
+
     <div class="nav-right">
-      <ul class="nav-links">
-        <li><a href="index.html#progetti">← Progetti</a></li>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#progetti" data-i18n="navProjects">Progetti</a></li>
+        <li><a href="index.html#approccio" data-i18n="navApproach">Approccio</a></li>
+        <li><a href="index.html#strumenti" data-i18n="navTools">Strumenti</a></li>
+        <li><a href="index.html#competenze" data-i18n="navSkills">Competenze</a></li>
+        <li><a href="index.html#contatti" data-i18n="navContacts">Contatti</a></li>
       </ul>
-      <button class="theme-toggle" id="themeToggle" aria-label="Cambia tema">
-        <svg class="icon-sun" hidden width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
-          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-          <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+
+      <div class="lang-switch" role="group" aria-label="Cambio lingua">
+        <button type="button" class="lang-btn is-active" data-lang="it" aria-pressed="true">ITA</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">ENG</button>
+      </div>
+
+      <button class="theme-toggle" id="themeToggle" aria-label="Cambia tema" type="button">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
         </svg>
         <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
         </svg>
       </button>
+
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        type="button"
+        aria-label="Apri menu di navigazione"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
     </div>
   </nav>
 
-  <main class="project-main">
+  <div class="nav-backdrop" id="navBackdrop" hidden></div>
+
+  <!-- BARRA AVANZAMENTO PROGETTI (SUBITO SOTTO LA NAVBAR) -->
+  <div class="project-progress-bar" aria-label="Avanzamento progetti">
+    <div class="project-progress-inner">
+      <div class="project-progress-meta">
+        <span class="project-progress-label" data-i18n="progressLabel">Avanzamento progetto</span>
+        <span class="project-progress-value" id="projectProgressValue">35%</span>
+      </div>
+
+      <div class="project-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35">
+        <div class="project-progress-fill" style="width: 35%;"></div>
+      </div>
+
+      <ol class="project-steps-strip">
+        <li><a href="chatbot_aziendale.html">01 · Chatbot</a></li>
+        <li><a href="gioco_interattivo.html">02 · Gioco 2D</a></li>
+        <li><a href="dashboard_preventivi.html">03 · Dashboard</a></li>
+        <li><a href="project_bloomos.html">04 · BloomOS</a></li>
+        <li class="is-current"><a href="project_game_bloomos.html">05 · Cor Tenebris</a></li>
+      </ol>
+    </div>
+  </div>
+
+  <main class="project-main" id="main">
 
     <div class="project-hero">
       <div class="project-meta-top">
-        <span class="tag">Progetto 05</span>
-        <span class="tag">Game · In corso</span>
+        <span class="tag" data-i18n="projNum">Progetto 05</span>
+        <span class="tag" data-i18n="projSubtag">Game · In corso</span>
         <span class="tag tag-wip">WIP</span>
       </div>
-      <h1 class="project-title">Nuovo Gioco</h1>
-      <p class="project-tagline">Evoluzione del gioco di tesi, con una filosofia narrativa ispirata a BloomOS. La meccanica è la crescita — il mondo cambia mentre il personaggio evolve.</p>
+      <h1 class="project-title" data-i18n="projTitle">Nuovo Gioco</h1>
+      <p class="project-tagline" data-i18n="projTagline">
+        Evoluzione del gioco di tesi, con una filosofia narrativa ispirata a BloomOS. La meccanica è la crescita — il mondo cambia mentre il personaggio evolve.
+      </p>
     </div>
 
     <section class="project-media">
@@ -54,7 +113,7 @@
             <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.2">
               <path d="M18 4l5 10h11l-9 7 3 11-10-7-10 7 3-11-9-7h11z"/>
             </svg>
-            <span>Schermata di gioco<br>— aggiungi screenshot —</span>
+            <span data-i18n-html="phMain">Schermata di gioco<br>— aggiungi screenshot —</span>
           </div>
           <span class="media-badge">IMG</span>
         </div>
@@ -64,7 +123,7 @@
               <circle cx="14" cy="14" r="10"/>
               <path d="M10 14l7-5v10z" fill="currentColor" opacity="0.3"/>
             </svg>
-            <span>Gameplay loop<br>— aggiungi gif —</span>
+            <span data-i18n-html="phGif">Gameplay loop<br>— aggiungi gif —</span>
           </div>
           <span class="media-badge media-badge--gif">GIF</span>
         </div>
@@ -73,84 +132,96 @@
             <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.2">
               <path d="M14 4c0 0-8 6-8 12a8 8 0 0016 0c0-6-8-12-8-12z"/>
             </svg>
-            <span>Mappa / mondo<br>— aggiungi immagine —</span>
+            <span data-i18n-html="phMap">Mappa / mondo<br>— aggiungi immagine —</span>
           </div>
           <span class="media-badge">IMG</span>
         </div>
       </div>
-      <p class="media-caption">// clicca su un'immagine per ingrandirla</p>
+      <p class="media-caption" data-i18n="mediaCaption">// clicca su un'immagine per ingrandirla</p>
     </section>
 
     <div class="project-grid">
       <aside class="project-sidebar">
         <div class="sidebar-block">
-          <span class="sidebar-label">Stato</span>
-          <span class="sidebar-value">In corso — fase concept</span>
+          <span class="sidebar-label" data-i18n="sidebarStatusLabel">Stato</span>
+          <span class="sidebar-value" data-i18n="sidebarStatusValue">In corso — fase concept</span>
         </div>
         <div class="sidebar-block">
-          <span class="sidebar-label">Tecnologie</span>
+          <span class="sidebar-label" data-i18n="sidebarTechLabel">Tecnologie</span>
           <div class="sidebar-tags">
             <span>Godot</span><span>GDScript</span><span>Narrative design</span><span>AI</span>
           </div>
         </div>
         <div class="sidebar-block">
-          <span class="sidebar-label">Ispirazione</span>
-          <span class="sidebar-value">Gioco di tesi + BloomOS</span>
+          <span class="sidebar-label" data-i18n="sidebarInspirationLabel">Ispirazione</span>
+          <span class="sidebar-value" data-i18n="sidebarInspirationValue">Gioco di tesi + BloomOS</span>
         </div>
       </aside>
 
       <div class="project-content">
 
         <section class="project-section">
-          <h2><span class="section-num">01</span>Obiettivo</h2>
-          <p>Questo progetto nasce dall'incrocio di due esperienze precedenti: le meccaniche costruite nel gioco di tesi e la filosofia di BloomOS. L'idea è semplice: <strong>fare del gioco un luogo dove la crescita del personaggio rispecchia una crescita reale.</strong></p>
-          <p>Non un gioco di livelli da completare, ma un mondo che si espande insieme al giocatore — attraverso archetipi, stagioni, scelte narrative che cambiano il territorio.</p>
+          <h2><span class="section-num">01</span><span data-i18n="sec1Title">Obiettivo</span></h2>
+          <p data-i18n-html="sec1P1">
+            Questo progetto nasce dall'incrocio di due esperienze precedenti: le meccaniche costruite nel gioco di tesi e la filosofia di BloomOS. L'idea è semplice: <strong>fare del gioco un luogo dove la crescita del personaggio rispecchia una crescita reale.</strong>
+          </p>
+          <p data-i18n="sec1P2">
+            Non un gioco di livelli da completare, ma un mondo che si espande insieme al giocatore — attraverso archetipi, stagioni, scelte narrative che cambiano il territorio.
+          </p>
         </section>
 
         <section class="project-section">
-          <h2><span class="section-num">02</span>Filosofia di design</h2>
+          <h2><span class="section-num">02</span><span data-i18n="sec2Title">Filosofia di design</span></h2>
           <div class="insight-block">
-            <span class="insight-label">// da BloomOS al gioco</span>
-            <p>BloomOS trasforma dati e abitudini in una storia personale. Questo gioco fa lo stesso — ma in forma interattiva e narrativa. Gli archetipi di BloomOS diventano classi o percorsi del personaggio. Le stagioni diventano cicli di gioco. Il giardino interiore diventa il mondo.</p>
+            <span class="insight-label" data-i18n="insightLabel">// da BloomOS al gioco</span>
+            <p data-i18n="insightBody">
+              BloomOS trasforma dati e abitudini in una storia personale. Questo gioco fa lo stesso — ma in forma interattiva e narrativa. Gli archetipi di BloomOS diventano classi o percorsi del personaggio. Le stagioni diventano cicli di gioco. Il giardino interiore diventa il mondo.
+            </p>
           </div>
-          <p>La connessione tra i due progetti non è superficiale: è strutturale. Entrambi parlano di crescita come processo non lineare, con ricadute, scoperte, momenti di fioritura.</p>
+          <p data-i18n="sec2P1">
+            La connessione tra i due progetti non è superficiale: è strutturale. Entrambi parlano di crescita come processo non lineare, con ricadute, scoperte, momenti di fioritura.
+          </p>
         </section>
 
         <section class="project-section">
-          <h2><span class="section-num">03</span>Processo di creazione</h2>
-          <p>Il punto di partenza è il gioco di tesi: meccaniche funzionanti, ambiente Godot già conosciuto, GDScript familiare. Da lì, il salto qualitativo è narrativo prima che tecnico.</p>
-          <p>La fase attuale è di <strong>concept e narrative design</strong> — definire la storia, gli archetipi, la struttura del mondo prima di costruire nuovi livelli.</p>
+          <h2><span class="section-num">03</span><span data-i18n="sec3Title">Processo di creazione</span></h2>
+          <p data-i18n="sec3P1">
+            Il punto di partenza è il gioco di tesi: meccaniche funzionanti, ambiente Godot già conosciuto, GDScript familiare. Da lì, il salto qualitativo è narrativo prima che tecnico.
+          </p>
+          <p data-i18n-html="sec3P2">
+            La fase attuale è di <strong>concept e narrative design</strong> — definire la storia, gli archetipi, la struttura del mondo prima di costruire nuovi livelli.
+          </p>
         </section>
 
         <section class="project-section">
-          <h2><span class="section-num">04</span>Prossimi step</h2>
+          <h2><span class="section-num">04</span><span data-i18n="sec4Title">Prossimi step</span></h2>
           <ul class="next-steps">
             <li>
               <span class="step-icon">→</span>
               <div>
-                <strong>Narrative design completo</strong>
-                <p>Definire storia, archetipi, struttura del mondo e come le scelte del giocatore cambiano il territorio.</p>
+                <strong data-i18n="step1Title">Narrative design completo</strong>
+                <p data-i18n="step1Body">Definire storia, archetipi, struttura del mondo e come le scelte del giocatore cambiano il territorio.</p>
               </div>
             </li>
             <li>
               <span class="step-icon">→</span>
               <div>
-                <strong>Nuovi livelli e nemici</strong>
-                <p>Costruire su Godot i nuovi ambienti, con nemici che rispecchiano diversi tipi di ostacolo narrativo.</p>
+                <strong data-i18n="step2Title">Nuovi livelli e nemici</strong>
+                <p data-i18n="step2Body">Costruire su Godot i nuovi ambienti, con nemici che rispecchiano diversi tipi di ostacolo narrativo.</p>
               </div>
             </li>
             <li>
               <span class="step-icon">→</span>
               <div>
-                <strong>Introduzione e storia</strong>
-                <p>Aggiungere la sequenza iniziale che contestualizza il mondo e introduce il personaggio.</p>
+                <strong data-i18n="step3Title">Introduzione e storia</strong>
+                <p data-i18n="step3Body">Aggiungere la sequenza iniziale che contestualizza il mondo e introduce il personaggio.</p>
               </div>
             </li>
             <li>
               <span class="step-icon">→</span>
               <div>
-                <strong>Integrazione AI</strong>
-                <p>Usare AI per generare dialoghi adattativi o comportamenti dei personaggi secondari basati sulle scelte del giocatore.</p>
+                <strong data-i18n="step4Title">Integrazione AI</strong>
+                <p data-i18n="step4Body">Usare AI per generare dialoghi adattativi o comportamenti dei personaggi secondari basati sulle scelte del giocatore.</p>
               </div>
             </li>
           </ul>
@@ -160,32 +231,18 @@
     </div>
 
     <div class="project-nav-bottom">
-      <a href="project_bloomos.html" class="btn-back">← progetto precedente</a>
-      <a href="index.html#progetti" class="btn-next">tutti i progetti →</a>
+      <a href="project_bloomos.html" class="btn-back" data-i18n="btnPrev">← progetto precedente</a>
+      <a href="index.html#progetti" class="btn-next" data-i18n="btnAll">tutti i progetti →</a>
     </div>
 
   </main>
 
   <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-    <span class="lightbox-close" onclick="closeLightbox()">[ chiudi ]</span>
-    <img id="lightbox-img" src="" alt="" style="display:none">
+    <span class="lightbox-close" onclick="closeLightbox()" data-i18n="lightboxClose">[ chiudi ]</span>
+    <img id="lightbox-img" src="" alt="" />
   </div>
 
-  <script src="main.js" defer></script>
-  <script>
-    function openLightbox(el) {
-      const img = el.querySelector('img, video');
-      if (!img) return;
-      const lb = document.getElementById('lightbox');
-      const lbImg = document.getElementById('lightbox-img');
-      lbImg.src = img.src; lbImg.alt = img.alt; lbImg.style.display = 'block';
-      lb.classList.add('open'); document.body.style.overflow = 'hidden';
-    }
-    function closeLightbox() {
-      document.getElementById('lightbox').classList.remove('open');
-      document.body.style.overflow = '';
-    }
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
-  </script>
+  <script src="shared.js" defer></script>
+  <script src="project.js" defer></script>
 </body>
 </html>

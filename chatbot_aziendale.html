@@ -1,45 +1,136 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chatbot Aziendale — eleonora.dev</title>
-    <link rel="icon" type="image/svg+xml" href="logo_portfolio.svg" />
+  <title>Chatbot Aziendale | Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="logo_portfolio.svg" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="project.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 </head>
-<body>
+<body data-project="chatbot" data-project-progress="80">
 
-  <nav class="nav">
-    <a href="index.html" class="nav-logo">eleonora.dev<span class="cursor-blink">_</span></a>
-    <ul class="nav-links">
-      <li><a href="index.html#progetti">← progetti</a></li>
-    </ul>
+  <a href="#main" class="skip-link" data-i18n="skipLink">Salta al contenuto</a>
+
+  <!-- NAVIGATION -->
+  <nav class="nav" aria-label="Navigazione principale">
+
+    <a href="index.html" class="nav-logo" aria-label="Eleonora - Homepage">
+      <img class="logo-icon" src="logo_portfolio.svg" alt="" />
+      Eleonora | Portfolio
+    </a>
+
+    <div class="nav-right">
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#progetti" data-i18n="navProjects">Progetti</a></li>
+        <li><a href="index.html#approccio" data-i18n="navApproach">Approccio</a></li>
+        <li><a href="index.html#strumenti" data-i18n="navTools">Strumenti</a></li>
+        <li><a href="index.html#competenze" data-i18n="navSkills">Competenze</a></li>
+        <li><a href="index.html#contatti" data-i18n="navContacts">Contatti</a></li>
+      </ul>
+
+      <div class="lang-switch" role="group" aria-label="Cambio lingua">
+        <button type="button" class="lang-btn is-active" data-lang="it" aria-pressed="true">ITA</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">ENG</button>
+      </div>
+
+      <button
+        class="theme-toggle"
+        id="themeToggle"
+        aria-label="Cambia tema"
+        type="button"
+      >
+        <!-- Sole -->
+        <svg class="icon-sun" width="16" height="16"
+          viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+
+        <!-- Luna -->
+        <svg class="icon-moon" width="15" height="15"
+          viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        type="button"
+        aria-label="Apri menu di navigazione"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
   </nav>
 
-  <main class="project-main">
+  <div class="nav-backdrop" id="navBackdrop" hidden></div>
+
+  <!-- BARRA AVANZAMENTO PROGETTI (SUBITO SOTTO LA NAVBAR) -->
+  <div class="project-progress-bar" aria-label="Avanzamento progetti">
+    <div class="project-progress-inner">
+      <div class="project-progress-meta">
+        <span class="project-progress-label" data-i18n="progressLabel">Avanzamento progetto</span>
+        <span class="project-progress-value" id="projectProgressValue">80%</span>
+      </div>
+
+      <div class="project-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80">
+        <div class="project-progress-fill" style="width: 80%;"></div>
+      </div>
+
+      <ol class="project-steps-strip">
+        <li class="is-current"><a href="chatbot_aziendale.html">01 · Chatbot</a></li>
+        <li><a href="gioco_interattivo.html">02 · Gioco 2D</a></li>
+        <li><a href="dashboard_preventivi.html">03 · Dashboard</a></li>
+        <li><a href="project_bloomos.html">04 · BloomOS</a></li>
+        <li><a href="project_game_bloomos.html">05 · Cor Tenebris</a></li>
+      </ol>
+    </div>
+  </div>
+
+  <main class="project-main" id="main">
 
     <div class="project-hero">
       <div class="project-meta-top">
-        <span class="tag">Progetto 01</span>
-        <span class="tag status-live-tag">live + in evoluzione</span>
+        <span class="tag" data-i18n="projNum">Progetto 01</span>
+        <span class="tag status-live-tag" data-i18n="projBadge">live + in evoluzione</span>
       </div>
-      <h1 class="project-title">Chatbot Aziendale</h1>
-      <p class="project-tagline">Un assistente conversazionale per l'assistenza clienti, costruito per essere scalabile dal primo nodo.</p>
+      <h1 class="project-title" data-i18n="projTitle">Chatbot Aziendale</h1>
+      <p class="project-tagline" data-i18n="projTagline">
+        Un assistente conversazionale per l'assistenza clienti, costruito per essere scalabile dal primo nodo.
+      </p>
     </div>
 
     <div class="project-grid">
 
       <aside class="project-sidebar">
         <div class="sidebar-block">
-          <span class="sidebar-label">Stato</span>
-          <span class="sidebar-value status-live-text">Live — implementazioni continue</span>
+          <span class="sidebar-label" data-i18n="sidebarStatusLabel">Stato</span>
+          <span class="sidebar-value status-live-text" data-i18n="sidebarStatusValue">Live — implementazioni continue</span>
         </div>
         <div class="sidebar-block">
-          <span class="sidebar-label">Tecnologie</span>
+          <span class="sidebar-label" data-i18n="sidebarTechLabel">Tecnologie</span>
           <div class="sidebar-tags">
             <span>Botpress</span>
             <span>AI / LLM</span>
@@ -48,84 +139,87 @@
           </div>
         </div>
         <div class="sidebar-block">
-          <span class="sidebar-label">Tipologia</span>
-          <span class="sidebar-value">Progetto aziendale</span>
+          <span class="sidebar-label" data-i18n="sidebarTypeLabel">Tipologia</span>
+          <span class="sidebar-value" data-i18n="sidebarTypeValue">Progetto aziendale</span>
         </div>
       </aside>
 
       <div class="project-content">
 
         <section class="project-section">
-          <h2><span class="section-num">01</span>Obiettivo</h2>
-          <p>Creare un chatbot per l'assistenza clienti capace di rispondere in modo coerente con il contesto della conversazione. L'interazione è guidata da scelte strutturate — l'utente non digita testo libero, ma seleziona tra opzioni proposte dal bot, rendendo il flusso prevedibile, chiaro e controllabile.</p>
+          <h2><span class="section-num">01</span><span data-i18n="sec1Title">Obiettivo</span></h2>
+          <p data-i18n="sec1Body">
+            Creare un chatbot per l'assistenza clienti capace di rispondere in modo coerente con il contesto della conversazione. L'interazione è guidata da scelte strutturate — l'utente non digita testo libero, ma seleziona tra opzioni proposte dal bot, rendendo il flusso prevedibile, chiaro e controllabile.
+          </p>
         </section>
 
         <!-- MEDIA -->
-  <section class="project-media">
-    <div class="media-grid">
- 
-      <!-- PRINCIPALE (screenshot o gif) -->
-      <div class="media-item media-item--main" onclick="openLightbox(this)">
-        <!-- Quando hai il file: sostituisci il div.media-placeholder con: -->
-             <img src="assets/chatbot_aziendale/main.png" alt="Descrizione schermata principale">
-        <span class="media-badge">IMG</span>
-      </div> 
+        <section class="project-media">
+          <div class="media-grid">
 
-      <!-- SECONDARIA (gif demo) -->
-      <div class="media-item media-item--sm" onclick="openLightbox(this)">
-        <!-- Quando hai il file: sostituisci con:-->
-             <img src="assets/chatbot_aziendale/demo.gif" alt="Demo animata"> 
-        <span class="media-badge media-badge--gif">GIF</span>
-      </div>
- 
-      <!-- TERZA (dettaglio) -->
-      <div class="media-item media-item--sm" onclick="openLightbox(this)">
-        <!-- Quando hai il file: sostituisci con:-->
-             <img src="assets/chatbot_aziendale/detail.png" alt="Dettaglio UI"> 
-        <span class="media-badge">IMG</span>
-      </div>
- 
-    </div>
-    <p class="media-caption">// clicca su un'immagine per ingrandirla</p>
-  </section>
- 
-  <!-- LIGHTBOX -->
-  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-    <span class="lightbox-close" onclick="closeLightbox()">[ chiudi ]</span>
-    <img id="lightbox-img" src="" alt="">
-  </div>
+            <div class="media-item media-item--main" onclick="openLightbox(this)">
+              <img src="assets/chatbot_aziendale/main.png" alt="Descrizione schermata principale">
+              <span class="media-badge">IMG</span>
+            </div>
 
+            <div class="media-item media-item--sm" onclick="openLightbox(this)">
+              <img src="assets/chatbot_aziendale/demo.gif" alt="Demo animata">
+              <span class="media-badge media-badge--gif">GIF</span>
+            </div>
+
+            <div class="media-item media-item--sm" onclick="openLightbox(this)">
+              <img src="assets/chatbot_aziendale/detail.png" alt="Dettaglio UI">
+              <span class="media-badge">IMG</span>
+            </div>
+
+          </div>
+          <p class="media-caption" data-i18n="mediaCaption">// clicca su un'immagine per ingrandirla</p>
+        </section>
+
+        <!-- LIGHTBOX -->
+        <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+          <span class="lightbox-close" onclick="closeLightbox()" data-i18n="lightboxClose">[ chiudi ]</span>
+          <img id="lightbox-img" src="" alt="">
+        </div>
 
         <section class="project-section">
-          <h2><span class="section-num">02</span>Processo di creazione</h2>
-          <p>Il punto di partenza è stato trovare uno strumento che permettesse di costruire il chatbot in modo rapido, senza richiedere infrastruttura custom. La scelta è ricaduta su <strong>Botpress</strong> dopo una fase di ricerca comparativa.</p>
-          <p>Dopo aver aperto il profilo e familiarizzato con l'ambiente, ho iniziato costruendo i nodi basilari e popolando la knowledge base con le informazioni aziendali. Qui è arrivato il primo errore significativo: avevo costruito tutto nel <strong>main flow</strong>, che è diventato rapidamente un blocco monolitico, difficile da leggere e impossibile da scalare.</p>
+          <h2><span class="section-num">02</span><span data-i18n="sec2Title">Processo di creazione</span></h2>
+          <p data-i18n-html="sec2P1">
+            Il punto di partenza è stato trovare uno strumento che permettesse di costruire il chatbot in modo rapido, senza richiedere infrastruttura custom. La scelta è ricaduta su <strong>Botpress</strong> dopo una fase di ricerca comparativa.
+          </p>
+          <p data-i18n-html="sec2P2">
+            Dopo aver aperto il profilo e familiarizzato con l'ambiente, ho iniziato costruendo i nodi basilari e popolando la knowledge base con le informazioni aziendali. Qui è arrivato il primo errore significativo: avevo costruito tutto nel <strong>main flow</strong>, che è diventato rapidamente un blocco monolitico, difficile da leggere e impossibile da scalare.
+          </p>
           <div class="insight-block">
-            <span class="insight-label">// errore → apprendimento</span>
-            <p>Ricostruire tutto usando i <strong>workflow separati</strong> ha richiesto tempo, ma ha trasformato il progetto. La struttura risultante è modulare, ogni flusso ha una responsabilità precisa, il main è pulito. È la differenza tra codice che funziona e codice che si può mantenere.</p>
+            <span class="insight-label" data-i18n="insightLabel">// errore → apprendimento</span>
+            <p data-i18n-html="insightBody">
+              Ricostruire tutto usando i <strong>workflow separati</strong> ha richiesto tempo, ma ha trasformato il progetto. La struttura risultante è modulare, ogni flusso ha una responsabilità precisa, il main è pulito. È la differenza tra codice che funziona e codice che si può mantenere.
+            </p>
           </div>
         </section>
 
         <section class="project-section">
-          <h2><span class="section-num">03</span>Stato del progetto</h2>
-          <p>Il chatbot è attivo e in produzione. Non è un progetto "finito" nel senso classico — viene aggiornato continuamente con nuovi flussi, nuove voci nella knowledge base e piccoli miglioramenti ai messaggi. È uno strumento vivo.</p>
+          <h2><span class="section-num">03</span><span data-i18n="sec3Title">Stato del progetto</span></h2>
+          <p data-i18n="sec3Body">
+            Il chatbot è attivo e in produzione. Non è un progetto "finito" nel senso classico — viene aggiornato continuamente con nuovi flussi, nuove voci nella knowledge base e piccoli miglioramenti ai messaggi. È uno strumento vivo.
+          </p>
         </section>
 
         <section class="project-section">
-          <h2><span class="section-num">04</span>Prossimi step</h2>
+          <h2><span class="section-num">04</span><span data-i18n="sec4Title">Prossimi step</span></h2>
           <ul class="next-steps">
             <li>
               <span class="step-icon">→</span>
               <div>
-                <strong>Risposte con immagini</strong>
-                <p>Integrare contenuti visivi nelle risposte per rendere alcune informazioni più immediate — schede prodotto, istruzioni, FAQ visuali.</p>
+                <strong data-i18n="step1Title">Risposte con immagini</strong>
+                <p data-i18n="step1Body">Integrare contenuti visivi nelle risposte per rendere alcune informazioni più immediate — schede prodotto, istruzioni, FAQ visuali.</p>
               </div>
             </li>
             <li>
               <span class="step-icon">→</span>
               <div>
-                <strong>Testi più ricchi</strong>
-                <p>Migliorare la formattazione delle risposte testuali, introducendo struttura e gerarchia dove serve.</p>
+                <strong data-i18n="step2Title">Testi più ricchi</strong>
+                <p data-i18n="step2Body">Migliorare la formattazione delle risposte testuali, introducendo struttura e gerarchia dove serve.</p>
               </div>
             </li>
           </ul>
@@ -135,13 +229,14 @@
     </div>
 
     <div class="project-nav-bottom">
-      <a href="index.html#progetti" class="btn-back">← tutti i progetti</a>
-      <a href="gioco_interattivo.html" class="btn-next">prossimo progetto →</a>
+      <a href="index.html#progetti" class="btn-back" data-i18n="btnBack">← tutti i progetti</a>
+      <a href="gioco_interattivo.html" class="btn-next" data-i18n="btnNext">prossimo progetto →</a>
     </div>
 
   </main>
 
-  <script src="main.js" defer></script>
+  <script src="project.js" defer></script>
+  <script src="shared.js" defer></script>
 
   <script>
     function openLightbox(el) {

@@ -1,46 +1,137 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gioco Interattivo — eleonora.dev</title>
+  <title>Gioco Interattivo 2D | Portfolio</title>
   <link rel="icon" type="image/svg+xml" href="logo_portfolio.svg" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="project.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 </head>
-<body>
+<body data-project="game2d" data-project-progress="100">
 
-  <nav class="nav">
-    <a href="index.html" class="nav-logo">eleonora.dev<span class="cursor-blink">_</span></a>
-    <ul class="nav-links">
-      <li><a href="index.html#progetti">← progetti</a></li>
-    </ul>
+  <a href="#main" class="skip-link" data-i18n="skipLink">Salta al contenuto</a>
+
+  <!-- NAVIGATION -->
+  <nav class="nav" aria-label="Navigazione principale">
+
+    <a href="index.html" class="nav-logo" aria-label="Eleonora - Homepage">
+      <img class="logo-icon" src="logo_portfolio.svg" alt="" />
+      Eleonora | Portfolio
+    </a>
+
+    <div class="nav-right">
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#progetti" data-i18n="navProjects">Progetti</a></li>
+        <li><a href="index.html#approccio" data-i18n="navApproach">Approccio</a></li>
+        <li><a href="index.html#strumenti" data-i18n="navTools">Strumenti</a></li>
+        <li><a href="index.html#competenze" data-i18n="navSkills">Competenze</a></li>
+        <li><a href="index.html#contatti" data-i18n="navContacts">Contatti</a></li>
+      </ul>
+
+      <div class="lang-switch" role="group" aria-label="Cambio lingua">
+        <button type="button" class="lang-btn is-active" data-lang="it" aria-pressed="true">ITA</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">ENG</button>
+      </div>
+
+      <button
+        class="theme-toggle"
+        id="themeToggle"
+        aria-label="Cambia tema"
+        type="button"
+      >
+        <!-- Sole -->
+        <svg class="icon-sun" width="16" height="16"
+          viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+
+        <!-- Luna -->
+        <svg class="icon-moon" width="15" height="15"
+          viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        type="button"
+        aria-label="Apri menu di navigazione"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
   </nav>
 
-  <main class="project-main">
+  <div class="nav-backdrop" id="navBackdrop" hidden></div>
+
+  <!-- BARRA AVANZAMENTO PROGETTI (SUBITO SOTTO LA NAVBAR) -->
+  <div class="project-progress-bar" aria-label="Avanzamento progetti">
+    <div class="project-progress-inner">
+      <div class="project-progress-meta">
+        <span class="project-progress-label" data-i18n="progressLabel">Avanzamento progetto</span>
+        <span class="project-progress-value" id="projectProgressValue">100%</span>
+      </div>
+
+      <div class="project-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+        <div class="project-progress-fill" style="width: 100%;"></div>
+      </div>
+
+      <ol class="project-steps-strip">
+        <li><a href="chatbot_aziendale.html">01 · Chatbot</a></li>
+        <li class="is-current"><a href="gioco_interattivo.html">02 · Gioco 2D</a></li>
+        <li><a href="dashboard_preventivi.html">03 · Dashboard</a></li>
+        <li><a href="project_bloomos.html">04 · BloomOS</a></li>
+        <li><a href="project_game_bloomos.html">05 · Cor Tenebris</a></li>
+      </ol>
+    </div>
+  </div>
+
+  <main class="project-main" id="main">
 
     <div class="project-hero">
       <div class="project-meta-top">
-        <span class="tag">Progetto 02</span>
-        <span class="tag">Tesi</span>
-        <span class="tag status-done-tag">completato</span>
+        <span class="tag" data-i18n="projNum">Progetto 02</span>
+        <span class="tag" data-i18n="projSubtag">Tesi</span>
+        <span class="tag tag-done" data-i18n="projBadge">completato</span>
       </div>
-      <h1 class="project-title">Gioco Interattivo 2D</h1>
-      <p class="project-tagline">Un gioco 2D sviluppato come progetto di tesi, con meccaniche costruite integrando tutorial, Godot e AI.</p>
+      <h1 class="project-title" data-i18n="projTitle">Gioco Interattivo 2D</h1>
+      <p class="project-tagline" data-i18n="projTagline">
+        Un gioco 2D sviluppato come progetto di tesi, con meccaniche costruite integrando tutorial, Godot e AI.
+      </p>
     </div>
 
     <div class="project-grid">
 
       <aside class="project-sidebar">
         <div class="sidebar-block">
-          <span class="sidebar-label">Stato</span>
-          <span class="sidebar-value status-done-text">Completato</span>
+          <span class="sidebar-label" data-i18n="sidebarStatusLabel">Stato</span>
+          <span class="sidebar-value" data-i18n="sidebarStatusValue">Completato</span>
         </div>
         <div class="sidebar-block">
-          <span class="sidebar-label">Tecnologie</span>
+          <span class="sidebar-label" data-i18n="sidebarTechLabel">Tecnologie</span>
           <div class="sidebar-tags">
             <span>Godot Engine</span>
             <span>GDScript</span>
@@ -48,90 +139,97 @@
           </div>
         </div>
         <div class="sidebar-block">
-          <span class="sidebar-label">Tipologia</span>
-          <span class="sidebar-value">Progetto di tesi</span>
+          <span class="sidebar-label" data-i18n="sidebarTypeLabel">Tipologia</span>
+          <span class="sidebar-value" data-i18n="sidebarTypeValue">Progetto di tesi</span>
         </div>
       </aside>
 
       <div class="project-content">
 
         <section class="project-section">
-          <h2><span class="section-num">01</span>Obiettivo</h2>
-          <p>Sviluppare un gioco 2D funzionante come progetto di tesi, esplorando un ambiente di sviluppo nuovo partendo da zero. L'obiettivo non era solo costruire il gioco, ma capire il processo — come si sceglie uno strumento, come lo si impara, come si integrano risorse esterne (tutorial, AI) in un flusso di lavoro reale.</p>
+          <h2><span class="section-num">01</span><span data-i18n="sec1Title">Obiettivo</span></h2>
+          <p data-i18n="sec1Body">
+            Sviluppare un gioco 2D funzionante come progetto di tesi, esplorando un ambiente di sviluppo nuovo partendo da zero. L'obiettivo non era solo costruire il gioco, ma capire il processo — come si sceglie uno strumento, come lo si impara, come si integrano risorse esterne (tutorial, AI) in un flusso di lavoro reale.
+          </p>
         </section>
 
         <!-- MEDIA -->
-  <section class="project-media">
-    <div class="media-grid">
- 
-      <!-- PRINCIPALE (screenshot o gif) -->
-      <div class="media-item media-item--main" onclick="openLightbox(this)">
-        <!-- Quando hai il file: sostituisci il div.media-placeholder con:-->
-             <img src="assets/gioco_interattivo/main.png" alt="Descrizione schermata principale"> 
-        <span class="media-badge">IMG</span>
-      </div>
- 
-      <!-- SECONDARIA (gif demo) -->
-      <div class="media-item media-item--sm" onclick="openLightbox(this)">
-        <!-- Quando hai il file: sostituisci con:-->
-             <img src="assets/gioco_interattivo/demo.gif" alt="Demo animata"> 
-        <span class="media-badge media-badge--gif">GIF</span>
-      </div>
- 
-      <!-- TERZA (dettaglio) -->
-      <div class="media-item media-item--sm" onclick="openLightbox(this)">
-        <!-- Quando hai il file: sostituisci con:-->
-             <img src="assets/gioco_interattivo/detail.png" alt="Dettaglio UI"> 
-        <span class="media-badge">IMG</span>
-      </div>
- 
-    </div>
-    <p class="media-caption">// clicca su un'immagine per ingrandirla</p>
-  </section>
- 
-  <!-- LIGHTBOX -->
-  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-    <span class="lightbox-close" onclick="closeLightbox()">[ chiudi ]</span>
-    <img id="lightbox-img" src="" alt="">
-  </div>
+        <section class="project-media">
+          <div class="media-grid">
+
+            <!-- PRINCIPALE (screenshot o gif) -->
+            <div class="media-item media-item--main" onclick="openLightbox(this)">
+              <img src="assets/gioco_interattivo/main.png" alt="Descrizione schermata principale" data-i18n-alt="mediaMainAlt">
+              <span class="media-badge">IMG</span>
+            </div>
+
+            <!-- SECONDARIA (gif demo) -->
+            <div class="media-item media-item--sm" onclick="openLightbox(this)">
+              <img src="assets/gioco_interattivo/demo.gif" alt="Demo animata" data-i18n-alt="mediaDemoAlt">
+              <span class="media-badge media-badge--gif">GIF</span>
+            </div>
+
+            <!-- TERZA (dettaglio) -->
+            <div class="media-item media-item--sm" onclick="openLightbox(this)">
+              <img src="assets/gioco_interattivo/detail.png" alt="Dettaglio UI" data-i18n-alt="mediaDetailAlt">
+              <span class="media-badge">IMG</span>
+            </div>
+
+          </div>
+          <p class="media-caption" data-i18n="mediaCaption">// clicca su un'immagine per ingrandirla</p>
+        </section>
+
+        <!-- LIGHTBOX -->
+        <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+          <span class="lightbox-close" onclick="closeLightbox()" data-i18n="lightboxClose">[ chiudi ]</span>
+          <img id="lightbox-img" src="" alt="">
+        </div>
 
         <section class="project-section">
-          <h2><span class="section-num">02</span>Processo di creazione</h2>
-          <p>Come per gli altri progetti, il primo passo è stato la ricerca dello strumento giusto. Il criterio: velocità di apprendimento, documentazione accessibile, comunità attiva. <strong>Godot</strong> ha soddisfatto tutti e tre.</p>
-          <p>Il linguaggio nativo di Godot, GDScript, ha una sintassi vicina a Python — leggibile, coerente, facile da seguire. Questo ha abbassato significativamente la curva di ingresso. I tutorial su YouTube hanno fornito la struttura di base delle meccaniche, che ho poi personalizzato e ampliato.</p>
+          <h2><span class="section-num">02</span><span data-i18n="sec2Title">Processo di creazione</span></h2>
+          <p data-i18n-html="sec2P1">
+            Come per gli altri progetti, il primo passo è stato la ricerca dello strumento giusto. Il criterio: velocità di apprendimento, documentazione accessibile, comunità attiva. <strong>Godot</strong> ha soddisfatto tutti e tre.
+          </p>
+          <p data-i18n="sec2P2">
+            Il linguaggio nativo di Godot, GDScript, ha una sintassi vicina a Python — leggibile, coerente, facile da seguire. Questo ha abbassato significativamente la curva di ingresso. I tutorial su YouTube hanno fornito la struttura di base delle meccaniche, che ho poi personalizzato e ampliato.
+          </p>
           <div class="insight-block">
-            <span class="insight-label">// integrazione AI</span>
-            <p>Per alcune meccaniche specifiche ho usato l'AI come strumento di supporto al codice — non per generare tutto, ma per sbloccare punti critici, capire pattern e accelerare l'integrazione di logiche più complesse.</p>
+            <span class="insight-label" data-i18n="insightLabel">// integrazione AI</span>
+            <p data-i18n="insightBody">
+              Per alcune meccaniche specifiche ho usato l'AI come strumento di supporto al codice — non per generare tutto, ma per sbloccare punti critici, capire pattern e accelerare l'integrazione di logiche più complesse.
+            </p>
           </div>
         </section>
 
         <section class="project-section">
-          <h2><span class="section-num">03</span>Stato del progetto</h2>
-          <p>Il gioco è completo nella sua versione di tesi — meccaniche funzionanti, livello giocabile, obiettivi raggiunti. Il progetto è chiuso come consegna, ma aperto come punto di partenza per sviluppi futuri.</p>
+          <h2><span class="section-num">03</span><span data-i18n="sec3Title">Stato del progetto</span></h2>
+          <p data-i18n="sec3Body">
+            Il gioco è completo nella sua versione di tesi — meccaniche funzionanti, livello giocabile, obiettivi raggiunti. Il progetto è chiuso come consegna, ma aperto come punto di partenza per sviluppi futuri.
+          </p>
         </section>
 
         <section class="project-section">
-          <h2><span class="section-num">04</span>Prossimi step</h2>
+          <h2><span class="section-num">04</span><span data-i18n="sec4Title">Prossimi step</span></h2>
           <ul class="next-steps">
             <li>
               <span class="step-icon">→</span>
               <div>
-                <strong>Nuovi livelli</strong>
-                <p>Espandere il gioco con livelli aggiuntivi, aumentando progressivamente la difficoltà e la complessità delle meccaniche.</p>
+                <strong data-i18n="step1Title">Nuovi livelli</strong>
+                <p data-i18n="step1Body">Espandere il gioco con livelli aggiuntivi, aumentando progressivamente la difficoltà e la complessità delle meccaniche.</p>
               </div>
             </li>
             <li>
               <span class="step-icon">→</span>
               <div>
-                <strong>Introduzione e storia</strong>
-                <p>Aggiungere una narrativa — cutscene iniziale, contesto, personaggi con motivazioni.</p>
+                <strong data-i18n="step2Title">Introduzione e storia</strong>
+                <p data-i18n="step2Body">Aggiungere una narrativa — cutscene iniziale, contesto, personaggi con motivazioni.</p>
               </div>
             </li>
             <li>
               <span class="step-icon">→</span>
               <div>
-                <strong>Nemici e nuove dinamiche</strong>
-                <p>Introdurre nemici con comportamenti diversi e meccaniche di gioco più elaborate.</p>
+                <strong data-i18n="step3Title">Nemici e nuove dinamiche</strong>
+                <p data-i18n="step3Body">Introdurre nemici con comportamenti diversi e meccaniche di gioco più elaborate.</p>
               </div>
             </li>
           </ul>
@@ -141,31 +239,14 @@
     </div>
 
     <div class="project-nav-bottom">
-      <a href="chatbot_aziendale.html" class="btn-back">← progetto precedente</a>
-      <a href="dashboard_preventivi.html" class="btn-next">prossimo progetto →</a>
+      <a href="chatbot_aziendale.html" class="btn-back" data-i18n="btnPrev">← progetto precedente</a>
+      <a href="dashboard_preventivi.html" class="btn-next" data-i18n="btnNext">prossimo progetto →</a>
     </div>
 
   </main>
 
-  <script src="main.js" defer></script>
+  <script src="shared.js" defer></script>
+  <script src="project.js" defer></script>
 
-  <script>
-    function openLightbox(el) {
-      const img = el.querySelector('img, video');
-      if (!img) return;
-      const lb = document.getElementById('lightbox');
-      const lbImg = document.getElementById('lightbox-img');
-      lbImg.src = img.src;
-      lbImg.alt = img.alt;
-      lbImg.style.display = 'block';
-      lb.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-    function closeLightbox() {
-      document.getElementById('lightbox').classList.remove('open');
-      document.body.style.overflow = '';
-    }
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
-  </script>
 </body>
 </html>

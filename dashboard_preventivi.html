@@ -1,45 +1,136 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard Preventivi — eleonora.dev</title>
-    <link rel="icon" type="image/svg+xml" href="logo_portfolio.svg" />
+  <title>Dashboard Preventivi | Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="logo_portfolio.svg" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="project.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 </head>
-<body>
+<body data-project="dashboard" data-project-progress="50">
 
-  <nav class="nav">
-    <a href="index.html" class="nav-logo">eleonora.dev<span class="cursor-blink">_</span></a>
-    <ul class="nav-links">
-      <li><a href="index.html#progetti">← progetti</a></li>
-    </ul>
+  <a href="#main" class="skip-link" data-i18n="skipLink">Salta al contenuto</a>
+
+  <!-- NAVIGATION -->
+  <nav class="nav" aria-label="Navigazione principale">
+
+    <a href="index.html" class="nav-logo" aria-label="Eleonora - Homepage">
+      <img class="logo-icon" src="logo_portfolio.svg" alt="" />
+      Eleonora | Portfolio
+    </a>
+
+    <div class="nav-right">
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#progetti" data-i18n="navProjects">Progetti</a></li>
+        <li><a href="index.html#approccio" data-i18n="navApproach">Approccio</a></li>
+        <li><a href="index.html#strumenti" data-i18n="navTools">Strumenti</a></li>
+        <li><a href="index.html#competenze" data-i18n="navSkills">Competenze</a></li>
+        <li><a href="index.html#contatti" data-i18n="navContacts">Contatti</a></li>
+      </ul>
+
+      <div class="lang-switch" role="group" aria-label="Cambio lingua">
+        <button type="button" class="lang-btn is-active" data-lang="it" aria-pressed="true">ITA</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">ENG</button>
+      </div>
+
+      <button
+        class="theme-toggle"
+        id="themeToggle"
+        aria-label="Cambia tema"
+        type="button"
+      >
+        <!-- Sole -->
+        <svg class="icon-sun" width="16" height="16"
+          viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+
+        <!-- Luna -->
+        <svg class="icon-moon" width="15" height="15"
+          viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        type="button"
+        aria-label="Apri menu di navigazione"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
   </nav>
 
-  <main class="project-main">
+  <div class="nav-backdrop" id="navBackdrop" hidden></div>
+
+  <!-- BARRA AVANZAMENTO PROGETTI (SUBITO SOTTO LA NAVBAR) -->
+  <div class="project-progress-bar" aria-label="Avanzamento progetti">
+    <div class="project-progress-inner">
+      <div class="project-progress-meta">
+        <span class="project-progress-label" data-i18n="progressLabel">Avanzamento progetto</span>
+        <span class="project-progress-value" id="projectProgressValue">50%</span>
+      </div>
+
+      <div class="project-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+        <div class="project-progress-fill" style="width: 50%;"></div>
+      </div>
+
+      <ol class="project-steps-strip">
+        <li><a href="chatbot_aziendale.html">01 · Chatbot</a></li>
+        <li><a href="gioco_interattivo.html">02 · Gioco 2D</a></li>
+        <li class="is-current"><a href="dashboard_preventivi.html">03 · Dashboard</a></li>
+        <li><a href="project_bloomos.html">04 · BloomOS</a></li>
+        <li><a href="project_game_bloomos.html">05 · Cor Tenebris</a></li>
+      </ol>
+    </div>
+  </div>
+
+  <main class="project-main" id="main">
 
     <div class="project-hero">
       <div class="project-meta-top">
-        <span class="tag">Progetto 03</span>
-        <span class="tag status-wip-tag">in pausa</span>
+        <span class="tag" data-i18n="projNum">Progetto 03</span>
+        <span class="tag tag-paused" data-i18n="projBadge">in pausa</span>
       </div>
-      <h1 class="project-title">Dashboard Preventivi</h1>
-      <p class="project-tagline">Applicazione web per creare preventivi — online e offline — con una visione chiara su dove potrà arrivare con l'AI.</p>
+      <h1 class="project-title" data-i18n="projTitle">Dashboard Preventivi</h1>
+      <p class="project-tagline" data-i18n="projTagline">
+        Applicazione web per creare preventivi — online e offline — con una visione chiara su dove potrà arrivare con l'AI.
+      </p>
     </div>
 
     <div class="project-grid">
 
       <aside class="project-sidebar">
         <div class="sidebar-block">
-          <span class="sidebar-label">Stato</span>
-          <span class="sidebar-value status-wip-text">In pausa</span>
+          <span class="sidebar-label" data-i18n="sidebarStatusLabel">Stato</span>
+          <span class="sidebar-value" data-i18n="sidebarStatusValue">In pausa</span>
         </div>
         <div class="sidebar-block">
-          <span class="sidebar-label">Tecnologie</span>
+          <span class="sidebar-label" data-i18n="sidebarTechLabel">Tecnologie</span>
           <div class="sidebar-tags">
             <span>HTML</span>
             <span>CSS</span>
@@ -48,113 +139,97 @@
           </div>
         </div>
         <div class="sidebar-block">
-          <span class="sidebar-label">Tipologia</span>
-          <span class="sidebar-value">Web app — SWA</span>
+          <span class="sidebar-label" data-i18n="sidebarTypeLabel">Tipologia</span>
+          <span class="sidebar-value" data-i18n="sidebarTypeValue">Web app — SWA</span>
         </div>
       </aside>
 
       <div class="project-content">
 
         <section class="project-section">
-          <h2><span class="section-num">01</span>Obiettivo</h2>
-          <p>Costruire un'applicazione web per la creazione di preventivi, utilizzabile sia online che offline. Il problema di partenza era pratico: serve uno strumento flessibile, non un foglio Excel rigido. La soluzione è una <strong>Static Web App</strong> — leggera, deployabile ovunque, e soprattutto aperta a integrazioni future.</p>
+          <h2><span class="section-num">01</span><span data-i18n="sec1Title">Obiettivo</span></h2>
+          <p data-i18n-html="sec1Body">
+            Costruire un'applicazione web per la creazione di preventivi, utilizzabile sia online che offline. Il problema di partenza era pratico: serve uno strumento flessibile, non un foglio Excel rigido. La soluzione è una <strong>Static Web App</strong> — leggera, deployabile ovunque, e soprattutto aperta a integrazioni future.
+          </p>
         </section>
 
         <!-- MEDIA -->
-  <section class="project-media">
-    <div class="media-grid">
- 
-      <!-- PRINCIPALE (screenshot o gif) -->
-      <div class="media-item media-item--main" onclick="openLightbox(this)">
-        <!-- Quando hai il file: sostituisci il div.media-placeholder con:-->
-             <img src="assets/dashboard_aziendale/main.png" alt="Descrizione schermata principale"> 
-        <!-- <div class="media-placeholder">
-          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-            <rect x="2" y="6" width="28" height="20" rx="2" stroke="currentColor" stroke-width="1.5"/>
-            <circle cx="11" cy="13" r="3" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M2 22l7-5 5 4 5-6 11 8" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-          </svg>
-          <span>schermata principale<br>— aggiungi screenshot —</span>
-        </div> -->
-        <span class="media-badge">IMG</span>
-      </div>
- 
-      <!-- SECONDARIA (gif demo) -->
-      <div class="media-item media-item--sm" onclick="openLightbox(this)">
-        <!-- Quando hai il file: sostituisci con:-->
-             <img src="assets/dashboard_aziendale/modal.png" alt="modale di prodotto"> 
-        <!-- <div class="media-placeholder">
-          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-            <circle cx="14" cy="14" r="11" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M11 10l8 4-8 4V10z" fill="currentColor" opacity="0.4"/>
-          </svg>
-          <span>demo animata<br>— aggiungi gif —</span>
-        </div> -->
-        <span class="media-badge media-badge--gif">GIF</span>
-      </div>
- 
-      <!-- TERZA (dettaglio) -->
-      <div class="media-item media-item--sm" onclick="openLightbox(this)">
-        <!-- Quando hai il file: sostituisci con:-->
-             <img src="assets/dashboard_aziendale/detail.png" alt="Dettaglio UI"> 
-        <!-- <div class="media-placeholder">
-          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-            <rect x="3" y="3" width="22" height="22" rx="2" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M8 10h12M8 14h8M8 18h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-          <span>dettaglio / flusso<br>— aggiungi immagine —</span>
-        </div> -->
-        <span class="media-badge">IMG</span>
-      </div>
- 
-    </div>
-    <p class="media-caption">// clicca su un'immagine per ingrandirla</p>
-  </section>
- 
-  <!-- LIGHTBOX -->
-  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-    <span class="lightbox-close" onclick="closeLightbox()">[ chiudi ]</span>
-    <img id="lightbox-img" src="" alt="" >
-  </div>
+        <section class="project-media">
+          <div class="media-grid">
 
+            <!-- PRINCIPALE (screenshot o gif) -->
+            <div class="media-item media-item--main" onclick="openLightbox(this)">
+              <img src="assets/dashboard_aziendale/main.png" alt="Descrizione schermata principale" data-i18n-alt="mediaMainAlt">
+              <span class="media-badge">IMG</span>
+            </div>
+
+            <!-- SECONDARIA (gif demo) -->
+            <div class="media-item media-item--sm" onclick="openLightbox(this)">
+              <img src="assets/dashboard_aziendale/modal.png" alt="Modale di prodotto" data-i18n-alt="mediaModalAlt">
+              <span class="media-badge media-badge--gif">GIF</span>
+            </div>
+
+            <!-- TERZA (dettaglio) -->
+            <div class="media-item media-item--sm" onclick="openLightbox(this)">
+              <img src="assets/dashboard_aziendale/detail.png" alt="Dettaglio UI" data-i18n-alt="mediaDetailAlt">
+              <span class="media-badge">IMG</span>
+            </div>
+
+          </div>
+          <p class="media-caption" data-i18n="mediaCaption">// clicca su un'immagine per ingrandirla</p>
+        </section>
+
+        <!-- LIGHTBOX -->
+        <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+          <span class="lightbox-close" onclick="closeLightbox()" data-i18n="lightboxClose">[ chiudi ]</span>
+          <img id="lightbox-img" src="" alt="">
+        </div>
 
         <section class="project-section">
-          <h2><span class="section-num">02</span>Processo di creazione</h2>
-          <p>Il punto di partenza è stato una domanda precisa: Excel o applicazione? La risposta non era scontata. Excel è immediato, familiare, zero sviluppo. Ma ha un limite strutturale: non scala, non si integra, non evolve.</p>
-          <p>La scelta dell'applicazione web è nata da una visione a lungo termine: costruire qualcosa su cui si possa costruire ancora. Una SWA in HTML, CSS, JavaScript e Python offre la base tecnica giusta — portabile, manutenibile, estendibile.</p>
+          <h2><span class="section-num">02</span><span data-i18n="sec2Title">Processo di creazione</span></h2>
+          <p data-i18n="sec2P1">
+            Il punto di partenza è stato una domanda precisa: Excel o applicazione? La risposta non era scontata. Excel è immediato, familiare, zero sviluppo. Ma ha un limite strutturale: non scala, non si integra, non evolve.
+          </p>
+          <p data-i18n="sec2P2">
+            La scelta dell'applicazione web è nata da una visione a lungo termine: costruire qualcosa su cui si possa costruire ancora. Una SWA in HTML, CSS, JavaScript e Python offre la base tecnica giusta — portabile, manutenibile, estendibile.
+          </p>
           <div class="insight-block">
-            <span class="insight-label">// la vera ragione</span>
-            <p>La scelta di non usare Excel non era solo tecnica. Era strategica: volevo lasciare la porta aperta all'<strong>integrazione AI</strong>. Un'applicazione web può ospitare un modello che genera il preventivo in autonomia. Un foglio Excel no.</p>
+            <span class="insight-label" data-i18n="insightLabel">// la vera ragione</span>
+            <p data-i18n-html="insightBody">
+              La scelta di non usare Excel non era solo tecnica. Era strategica: volevo lasciare la porta aperta all'<strong>integrazione AI</strong>. Un'applicazione web può ospitare un modello che genera il preventivo in autonomia. Un foglio Excel no.
+            </p>
           </div>
         </section>
 
         <section class="project-section">
-          <h2><span class="section-num">03</span>Stato del progetto</h2>
-          <p>Il progetto è attualmente in pausa. La struttura base è definita, le scelte tecnologiche sono solide. La pausa non è abbandono — è attesa del momento giusto per riprendere con la giusta energia e continuità.</p>
+          <h2><span class="section-num">03</span><span data-i18n="sec3Title">Stato del progetto</span></h2>
+          <p data-i18n="sec3Body">
+            Il progetto è attualmente in pausa. La struttura base è definita, le scelte tecnologiche sono solide. La pausa non è abbandono — è attesa del momento giusto per riprendere con la giusta energia e continuità.
+          </p>
         </section>
 
         <section class="project-section">
-          <h2><span class="section-num">04</span>Prossimi step</h2>
+          <h2><span class="section-num">04</span><span data-i18n="sec4Title">Prossimi step</span></h2>
           <ul class="next-steps">
             <li>
               <span class="step-icon">→</span>
               <div>
-                <strong>Feedback immediato per l'utente</strong>
-                <p>Migliorare l'esperienza d'uso con validazioni in tempo reale, messaggi di conferma e stati visivi chiari durante la compilazione.</p>
+                <strong data-i18n="step1Title">Feedback immediato per l'utente</strong>
+                <p data-i18n="step1Body">Migliorare l'esperienza d'uso con validazioni in tempo reale, messaggi di conferma e stati visivi chiari durante la compilazione.</p>
               </div>
             </li>
             <li>
               <span class="step-icon">→</span>
               <div>
-                <strong>Regole per le scelte</strong>
-                <p>Implementare logiche condizionali — certi campi si attivano in base ad altri, certi valori escludono opzioni, il preventivo si costruisce in modo guidato.</p>
+                <strong data-i18n="step2Title">Regole per le scelte</strong>
+                <p data-i18n="step2Body">Implementare logiche condizionali — certi campi si attivano in base ad altri, certi valori escludono opzioni, il preventivo si costruisce in modo guidato.</p>
               </div>
             </li>
             <li>
               <span class="step-icon">→</span>
               <div>
-                <strong>Integrazione AI</strong>
-                <p>Il passo finale e più ambizioso: un modello che legge i dati inseriti e genera il preventivo in autonomia, riducendo il lavoro manuale a zero.</p>
+                <strong data-i18n="step3Title">Integrazione AI</strong>
+                <p data-i18n="step3Body">Il passo finale e più ambizioso: un modello che legge i dati inseriti e genera il preventivo in autonomia, riducendo il lavoro manuale a zero.</p>
               </div>
             </li>
           </ul>
@@ -164,31 +239,14 @@
     </div>
 
     <div class="project-nav-bottom">
-      <a href="gioco_interattivo.html" class="btn-back">← progetto precedente</a>
-      <a href="project_bloomos.html" class="btn-next">prossimo progetto →</a>
+      <a href="gioco_interattivo.html" class="btn-back" data-i18n="btnPrev">← progetto precedente</a>
+      <a href="project_bloomos.html" class="btn-next" data-i18n="btnNext">prossimo progetto →</a>
     </div>
 
   </main>
 
-  <script src="main.js" defer></script>
+  <script src="shared.js" defer></script>
+  <script src="project.js" defer></script>
 
-  <script>
-    function openLightbox(el) {
-      const img = el.querySelector('img, video');
-      if (!img) return;
-      const lb = document.getElementById('lightbox');
-      const lbImg = document.getElementById('lightbox-img');
-      lbImg.src = img.src;
-      lbImg.alt = img.alt;
-      lbImg.style.display = 'block';
-      lb.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-    function closeLightbox() {
-      document.getElementById('lightbox').classList.remove('open');
-      document.body.style.overflow = '';
-    }
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
-  </script>
 </body>
 </html>

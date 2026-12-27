@@ -1,39 +1,9 @@
 // =============================================
-// THEME TOGGLE
+// HOME PAGE: I18N & CONTENT VISIBILITY
+// Dipende da shared.js (window.PortfolioI18n)
 // =============================================
 
-const toggle = document.getElementById('themeToggle');
-const html = document.documentElement;
-
-const savedTheme = localStorage.getItem('theme') || 'light';
-
-function applyTheme(theme) {
-  html.setAttribute('data-theme', theme);
-
-  toggle?.setAttribute(
-    'aria-label',
-    theme === 'light'
-      ? 'Attiva modalità notturna'
-      : 'Attiva modalità chiara'
-  );
-}
-
-applyTheme(savedTheme);
-
-toggle?.addEventListener('click', () => {
-  const current = html.getAttribute('data-theme');
-  const next = current === 'light' ? 'dark' : 'light';
-
-  applyTheme(next);
-  localStorage.setItem('theme', next);
-});
-
-
-// =============================================
-// LANGUAGE SWITCH (ITA / ENG)
-// =============================================
-
-const TRANSLATIONS = {
+const HOME_TRANSLATIONS = {
   it: {
     pageTitle: 'Eleonora Giarruzzo | Portfolio',
     skipLink: 'Salta al contenuto',
@@ -134,77 +104,16 @@ const TRANSLATIONS = {
   }
 };
 
-function applyLanguage(lang) {
-  const dict = TRANSLATIONS[lang] || TRANSLATIONS.it;
-  html.lang = lang;
-  document.title = dict.pageTitle;
-
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.dataset.i18n;
-    if (dict[key] !== undefined) el.textContent = dict[key];
-  });
-
-  document.querySelectorAll('[data-i18n-html]').forEach(el => {
-    const key = el.dataset.i18nHtml;
-    if (dict[key] !== undefined) el.innerHTML = dict[key];
-  });
-
-  document.querySelectorAll('.lang-btn').forEach(btn => {
-    const active = btn.dataset.lang === lang;
-    btn.classList.toggle('is-active', active);
-    btn.setAttribute('aria-pressed', String(active));
-  });
-
-  localStorage.setItem('lang', lang);
+function applyHomeLanguage(lang) {
+  const dict = HOME_TRANSLATIONS[lang] || HOME_TRANSLATIONS.it;
+  window.PortfolioI18n.apply(dict, lang);
 }
 
-const savedLang = localStorage.getItem('lang') || 'it';
-applyLanguage(savedLang);
+applyHomeLanguage(window.PortfolioI18n.getSavedLang());
 
 document.querySelectorAll('.lang-btn').forEach(btn => {
-  btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+  btn.addEventListener('click', () => applyHomeLanguage(btn.dataset.lang));
 });
-
-
-// =============================================
-// HAMBURGER SLIDE MENU (LEFT -> RIGHT)
-// =============================================
-
-const navToggle = document.getElementById('navToggle');
-const navLinks = document.getElementById('navLinks');
-const navBackdrop = document.getElementById('navBackdrop');
-
-function setMenuState(open) {
-  navLinks?.classList.toggle('open', open);
-  navToggle?.classList.toggle('active', open);
-  navToggle?.setAttribute('aria-expanded', String(open));
-
-  if (navBackdrop) {
-    navBackdrop.hidden = !open;
-  }
-}
-
-navToggle?.addEventListener('click', () => {
-  const isOpen = navLinks?.classList.contains('open') ?? false;
-  setMenuState(!isOpen);
-});
-
-navBackdrop?.addEventListener('click', () => {
-  setMenuState(false);
-});
-
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') {
-    setMenuState(false);
-  }
-});
-
-document.querySelectorAll('a[href^="#"]').forEach(link => {
-  link.addEventListener('click', () => {
-    setMenuState(false);
-  });
-});
-
 
 // =============================================
 // CONTENT VISIBILITY
