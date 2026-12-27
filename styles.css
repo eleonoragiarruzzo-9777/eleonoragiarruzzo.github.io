@@ -189,11 +189,25 @@ button,
 .logo-icon {
   width: 28px;
   height: 28px;
-  border-radius: 2px;
+  border: none;
+  border-radius: 50%;
   object-fit: cover;
   display: block;
   flex-shrink: 0;
-  box-shadow: 0 0 0 1px var(--border);
+  box-shadow: none;
+}
+
+/* Alternanza loghi light / dark */
+.logo-icon--dark {
+  display: none;
+}
+
+[data-theme="dark"] .logo-icon--light {
+  display: none;
+}
+
+[data-theme="dark"] .logo-icon--dark {
+  display: block;
 }
 
 .nav-right {
@@ -1478,11 +1492,13 @@ nav {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body::after {
-    animation: none;
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 
-  .status-dot {
-    animation: none;
+  body::after {
+    animation: none !important;
   }
 }

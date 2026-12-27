@@ -5,11 +5,26 @@
 const html = document.documentElement;
 const themeToggle = document.getElementById('themeToggle');
 
+const LOGO_ASSETS = {
+  light: 'logo_light.svg',
+  dark: 'logo_dark.svg'
+};
+
+function syncThemeLogos(theme) {
+  const targetLogo = theme === 'dark' ? LOGO_ASSETS.dark : LOGO_ASSETS.light;
+  document.querySelectorAll('img[data-theme-logo]').forEach(img => {
+    img.src = targetLogo;
+  });
+}
+
 function applyTheme(theme) {
-  html.setAttribute('data-theme', theme);
+  const normalized = theme === 'dark' ? 'dark' : 'light';
+  html.setAttribute('data-theme', normalized);
+  syncThemeLogos(normalized);
+
   themeToggle?.setAttribute(
     'aria-label',
-    theme === 'light' ? 'Attiva modalità notturna' : 'Attiva modalità chiara'
+    normalized === 'light' ? 'Attiva modalità notturna' : 'Attiva modalità chiara'
   );
 }
 
